@@ -45,6 +45,7 @@ const portalCards = [
   { title: "Lab Admin Demo", text: "Demo workspace for booking, reporting, users, and operational policies.", href: "/demo/lab-admin" },
   { title: "Collection Centre Demo", text: "Demo panel for pickup coordination and execution tracking.", href: "/demo/collection-centre" },
   { title: "Logistics Demo", text: "Demo panel for route, visit, and status operations.", href: "/demo/logistics" },
+  { title: "DEXA / Bone Density Demo", text: "SDRC bone density and body composition reporting portal.", href: "/demo/dexa" },
 ];
 
 const stackItems = [
