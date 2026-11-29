@@ -29,6 +29,8 @@ export function SiteNav() {
           <NavLink href="/#flow">How it flows</NavLink>
           <NavLink href="/#connections">Connections</NavLink>
           <NavLink href="/#portals">Demos</NavLink>
+          <NavLink href="/diagnostics">For patients</NavLink>
+          <NavLink href="/partner">Partner with us</NavLink>
           <NavLink href="/#contact">Contact</NavLink>
         </HStack>
       </Box>
