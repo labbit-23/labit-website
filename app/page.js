@@ -1,5 +1,5 @@
 import DiagnosticsHome from "./components/DiagnosticsHome";
-import { leadsReady } from "./lib/readiness";
+import { bookReady, leadsReady } from "./lib/readiness";
 import { diagnosticsServiceJsonLd } from "./seo";
 
 
@@ -13,7 +13,7 @@ export default function Page() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(diagnosticsServiceJsonLd()) }} />
-      <DiagnosticsHome leadsReady={leadsReady()} />
+      <DiagnosticsHome leadsReady={leadsReady()} bookReady={bookReady()} />
     </>
   );
 }

@@ -23,7 +23,7 @@ const STEPS = [
 ];
 
 
-export default function DiagnosticsHome({ leadsReady = false }) {
+export default function DiagnosticsHome({ leadsReady = false, bookReady = false }) {
   return (
     <Box minH="100vh" color="white" bg="linear-gradient(165deg, #1B222A 0%, #1c2630 45%, #1f2b36 100%)">
       <Container maxW="7xl" py={{ base: 6, md: 10 }}>
@@ -36,8 +36,17 @@ export default function DiagnosticsHome({ leadsReady = false }) {
             Book a test, get your sample collected at home, and receive your report digitally. Labit connects you with trained collection teams and an accredited partner lab, so diagnostics comes to you.
           </Text>
           <HStack spacing={4} flexWrap="wrap">
+            {bookReady ? (
+              <>
+                <Button as={NextLink} href="/tests" size="lg" bg="cyan.300" color="black" _hover={{ bg: "cyan.200" }}>Book a test</Button>
+                <Button as={NextLink} href="/packages" size="lg" bg="teal.300" color="black" _hover={{ bg: "teal.200" }}>Compare health packages</Button>
+              </>
+            ) : (
+              <>
             <Button as={NextLink} href="/tests" size="lg" bg="teal.300" color="black" _hover={{ bg: "teal.200" }}>Browse tests and packages</Button>
             <Button as="a" href={BOOKING_URL} size="lg" bg="cyan.300" color="black" _hover={{ bg: "cyan.200" }}>Book a test</Button>
+              </>
+            )}
             <Button as="a" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" size="lg" variant="outline" color="white" borderColor="teal.300" _hover={{ bg: "whiteAlpha.200", color: "white" }}>Book on WhatsApp</Button>
             <Button as="a" href={`tel:${CALL_TEL}`} size="lg" variant="outline" color="white" borderColor="whiteAlpha.500" _hover={{ bg: "whiteAlpha.200", color: "white" }}>Call {CALL_DISPLAY}</Button>
             <Button as={NextLink} href="/partner" size="lg" variant="ghost" color="white" border="1px solid" borderColor="whiteAlpha.400" _hover={{ bg: "whiteAlpha.100", color: "white" }}>Partner with us</Button>
