@@ -21,7 +21,9 @@ test("strips unknown fields", () => {
 });
 test("builds url", () => {
   const u = buildAppUrl({ appUrl: "https://app.labit.online/", cart: good, visit: "home", pin: "500001", token: "lb1.1.abc" });
-  assert.ok(u.startsWith("https://app.labit.online/start/?lb=lb1.1.abc#cart="));
+  assert.ok(u.startsWith("https://app.labit.online/start/#cart="));
+  assert.ok(!u.split("#")[0].includes("lb="), "token must not be in the query string");
+  assert.ok(u.includes("&lb=lb1.1.abc"));
   assert.ok(u.endsWith("&visit=home&pin=500001&lb=lb1.1.abc"));
 });
 test("fails on bad visit/pin/token", () => {

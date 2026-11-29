@@ -56,6 +56,6 @@ export function buildAppUrl({ appUrl, cart, visit, pin, token }) {
     p = `&pin=${pp}`;
   }
   const base = String(appUrl).replace(/\/+$/, "");
-  // lb rides in the query too so the app's /start reads it as the contract requires; the cart stays in the fragment.
-  return `${base}/start/?lb=${encodeURIComponent(token)}#cart=${encodeCart(items)}&visit=${v}${p}&lb=${encodeURIComponent(token)}`;
+  // Everything rides in the URL fragment: it never reaches a server, a log or a Referer header.
+  return `${base}/start/#cart=${encodeCart(items)}&visit=${v}${p}&lb=${encodeURIComponent(token)}`;
 }
