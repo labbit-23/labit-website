@@ -5,7 +5,7 @@ import { Box, Button, Container, Heading, HStack, Icon, SimpleGrid, Text } from 
 import { CheckCircleIcon } from "@chakra-ui/icons";
 import { SiteFooter, SiteNav } from "./site";
 import Partners from "./Partners";
-import { BOOKING_URL, WHATSAPP_URL } from "../siteConfig";
+import { BOOKING_URL, CALL_DISPLAY, CALL_TEL, WHATSAPP_URL } from "../siteConfig";
 
 const WHAT_YOU_CAN_DO = [
   { title: "Book tests online", text: "Choose tests or health packages and pick a time that suits you." },
@@ -37,6 +37,7 @@ export default function DiagnosticsHome() {
           <HStack spacing={4} flexWrap="wrap">
             <Button as="a" href={BOOKING_URL} size="lg" bg="cyan.300" color="black" _hover={{ bg: "cyan.200" }}>Book a test</Button>
             <Button as="a" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" size="lg" variant="outline" color="white" borderColor="teal.300" _hover={{ bg: "whiteAlpha.200", color: "white" }}>Book on WhatsApp</Button>
+            <Button as="a" href={`tel:${CALL_TEL}`} size="lg" variant="outline" color="white" borderColor="whiteAlpha.500" _hover={{ bg: "whiteAlpha.200", color: "white" }}>Call {CALL_DISPLAY}</Button>
             <Button as={NextLink} href="/partner" size="lg" variant="ghost" color="white" border="1px solid" borderColor="whiteAlpha.400" _hover={{ bg: "whiteAlpha.100", color: "white" }}>Partner with us</Button>
           </HStack>
         </Box>

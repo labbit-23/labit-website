@@ -1,5 +1,6 @@
 // Single source of truth for site-wide SEO / structured data.
 import { PRODUCTS } from "./components/products";
+import { CALL_TEL } from "./siteConfig";
 
 export const SITE_URL = "https://labit.online";
 export const SITE_NAME = "Labit";
@@ -42,6 +43,7 @@ export function organizationJsonLd() {
         description: DESCRIPTION,
         slogan: TAGLINE,
         email: "hello@labit.online",
+        telephone: CALL_TEL,
         knowsAbout: KEYWORDS,
       },
       {
