@@ -24,7 +24,7 @@ const TRACKS = [
     points: ["Labit Core, Desk, Hub and App", "Analyzer interfacing (HL7 / ASTM)", "Automated WhatsApp report delivery", "Start with one product or adopt them all"],
     subject: "Labit%20software%20solutions",
     cta: "Talk to us about software",
-    href: "/",
+    href: "/platform",
     hrefLabel: "See the platform",
   },
 ];
@@ -73,7 +73,7 @@ export default function PartnerHome() {
           Terms, locations and onboarding details for centres are being finalised, and we'll share them directly with interested partners.
         </Text>
         <Text fontSize="sm" color="whiteAlpha.600">
-          Looking for tests? <NextLink href="/diagnostics" style={{ color: "#81E6D9", textDecoration: "underline" }}>Labit Diagnostics</NextLink>
+          Looking for tests? <NextLink href="/" style={{ color: "#81E6D9", textDecoration: "underline" }}>Labit Diagnostics</NextLink>
         </Text>
         <SiteFooter />
       </Container>

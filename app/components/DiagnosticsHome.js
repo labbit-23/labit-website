@@ -52,7 +52,7 @@ export default function DiagnosticsHome() {
           ))}
         </SimpleGrid>
 
-        <Heading size="md" mb={4}>How it works</Heading>
+        <Heading id="how" size="md" mb={4} scrollMarginTop="110px">How it works</Heading>
         <SimpleGrid columns={{ base: 1, sm: 2, lg: 4 }} spacing={3} mb={12}>
           {STEPS.map((s, i) => (
             <Box key={s.step} p={4} borderRadius="xl" border="1px solid" borderColor="whiteAlpha.200" bg="rgba(9, 20, 34, 0.72)">
@@ -65,8 +65,18 @@ export default function DiagnosticsHome() {
 
         <Partners />
 
+        <Box id="contact" scrollMarginTop="110px" p={{ base: 5, md: 6 }} mb={10} borderRadius="2xl" border="1px solid" borderColor="whiteAlpha.300" bg="rgba(8, 19, 36, 0.75)">
+          <Heading size="md" mb={2}>Need help booking?</Heading>
+          <Text color="whiteAlpha.800" mb={4}>Call, message us on WhatsApp or write to us, and we'll help you choose and book.</Text>
+          <HStack spacing={3} flexWrap="wrap">
+            <Button as="a" href={`tel:${CALL_TEL}`} bg="teal.300" color="black" _hover={{ bg: "teal.200" }}>Call {CALL_DISPLAY}</Button>
+            <Button as="a" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" variant="outline" color="white" borderColor="whiteAlpha.500" _hover={{ bg: "whiteAlpha.200", color: "white" }}>WhatsApp</Button>
+            <Button as="a" href="mailto:hello@labit.online" variant="outline" color="white" borderColor="whiteAlpha.500" _hover={{ bg: "whiteAlpha.200", color: "white" }}>hello@labit.online</Button>
+          </HStack>
+        </Box>
+
         <Text fontSize="sm" color="whiteAlpha.600">
-          Labit is a technology company: we build the logistics and software that connect patients, collection teams and diagnostic labs. <NextLink href="/" style={{ color: "#81E6D9", textDecoration: "underline" }}>See the platform</NextLink>.
+          Labit is a technology company: we build the logistics and software that connect patients, collection teams and diagnostic labs. <NextLink href="/platform" style={{ color: "#81E6D9", textDecoration: "underline" }}>See the platform</NextLink>.
         </Text>
         <SiteFooter />
       </Container>

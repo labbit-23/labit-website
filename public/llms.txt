@@ -6,9 +6,11 @@ Labit covers the whole path from order to released report: registration and bill
 
 ## Labit Diagnostics (for patients)
 
-- [Labit Diagnostics](https://labit.online/diagnostics): book tests online, home sample collection by trained phlebotomists, digital reports on WhatsApp and the Labit App. Tested at SDRC, a NABL-accredited lab.
+- [Labit Diagnostics](https://labit.online/): book tests online, home sample collection by trained phlebotomists, digital reports on WhatsApp and the Labit App. Tested at SDRC, a NABL-accredited lab.
 
 ## Software products (for labs)
+
+Overview: https://labit.online/platform
 
 - [Labit Core](https://labit.online/products/core): the LIS engine. Orders, billing, results, reference ranges, approval, audit trail and PDF reports.
 - [Labit Desk](https://labit.online/products/desk): the workspace for lab staff. Registration, collection, receiving, testing, verification, consultant approval and dashboards.

@@ -5,7 +5,7 @@ import { DESCRIPTION, KEYWORDS, SITE_NAME, SITE_URL, TAGLINE, organizationJsonLd
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} | ${TAGLINE}: LIS, Desk, Hub and patient app`,
+    default: `${SITE_NAME} | ${TAGLINE}`,
     template: `%s | ${SITE_NAME}`,
   },
   description: DESCRIPTION,

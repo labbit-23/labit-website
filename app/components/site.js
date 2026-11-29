@@ -24,12 +24,9 @@ export function SiteNav() {
 
       <Box position="sticky" top="10px" zIndex={3} mb={{ base: 8, md: 10 }} border="1px solid" borderColor="whiteAlpha.300" borderRadius="full" bg="rgba(7, 15, 31, 0.86)" backdropFilter="blur(10px)" px={{ base: 2, md: 4 }} py={2}>
         <HStack spacing={{ base: 0, md: 2 }} justify="center" flexWrap="wrap">
-          <NavLink href="/#products">Products</NavLink>
-          <NavLink href="/#screens">Screens</NavLink>
-          <NavLink href="/#flow">How it flows</NavLink>
-          <NavLink href="/#connections">Connections</NavLink>
-          <NavLink href="/#portals">Demos</NavLink>
-          <NavLink href="/diagnostics">For patients</NavLink>
+          <NavLink href="/#how">How it works</NavLink>
+          <NavLink href="/#partners">Partner labs</NavLink>
+          <NavLink href="/platform">Software for labs</NavLink>
           <NavLink href="/partner">Partner with us</NavLink>
           <NavLink href="/#contact">Contact</NavLink>
         </HStack>

@@ -35,8 +35,8 @@ export default function ProductView({ product, others }) {
 
         <Box p={{ base: 5, md: 6 }} borderRadius="2xl" border="1px solid" borderColor="whiteAlpha.300" bg="rgba(8, 19, 36, 0.75)" mb={10}>
           <Heading size="md" mb={2}>Want to see {product.name} in action?</Heading>
-          <Text color="whiteAlpha.800" mb={4}>Get in touch for a walkthrough on sample data.</Text>
-          <Button as={NextLink} href="/#contact" bg="teal.300" color="black" _hover={{ bg: "teal.200" }}>Contact us</Button>
+          <Text color="whiteAlpha.800" mb={4}>Get in touch for a walkthrough.</Text>
+          <Button as={NextLink} href="/partner#software" bg="teal.300" color="black" _hover={{ bg: "teal.200" }}>Contact us</Button>
         </Box>
 
         <Heading size="sm" mb={3} color="whiteAlpha.800">Also in the platform</Heading>
