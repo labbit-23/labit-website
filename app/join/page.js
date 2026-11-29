@@ -1,7 +1,6 @@
 import JoinPage from "../components/JoinPage";
 import { joinReady } from "../lib/readiness";
 
-export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: { absolute: "Work with Labit: phlebotomist opportunities" },

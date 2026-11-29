@@ -2,7 +2,6 @@ import DiagnosticsHome from "./components/DiagnosticsHome";
 import { leadsReady } from "./lib/readiness";
 import { diagnosticsServiceJsonLd } from "./seo";
 
-export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: { absolute: "Labit Diagnostics | Book lab tests with home sample collection" },
