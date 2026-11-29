@@ -14,32 +14,34 @@ const WHAT_YOU_CAN_DO = [
 ];
 
 const STEPS = [
-  { step: "Book", text: "Online or on the Labit App." },
-  { step: "Collect", text: "At home or at a Labit centre." },
-  { step: "Processed at SDRC", text: "Samples are sent to SDRC for testing." },
-  { step: "Report", text: "Delivered to you digitally." },
+  { step: "Book", text: "Choose your tests and a time slot." },
+  { step: "Collect", text: "Trained phlebotomists collect your sample at home, supported by SDRC's team." },
+  { step: "Tested at SDRC", text: "Your sample is tested at SDRC, a NABL-accredited lab." },
+  { step: "Report", text: "Your report is delivered digitally, on WhatsApp and the Labit App." },
 ];
 
+// Set NEXT_PUBLIC_BOOK_URL (booking page or wa.me link) in Vercel to point the button at real booking.
+const BOOK_URL = process.env.NEXT_PUBLIC_BOOK_URL || "mailto:hello@labit.online?subject=Book%20a%20test";
+
 export default function DiagnosticsHome() {
-  const mail = "mailto:hello@labit.online?subject=Labit%20Diagnostics%20updates";
   return (
     <Box minH="100vh" color="white" bg="linear-gradient(165deg, #1B222A 0%, #1c2630 45%, #1f2b36 100%)">
       <Container maxW="7xl" py={{ base: 6, md: 10 }}>
         <SiteNav />
 
         <Box maxW="3xl" mb={{ base: 10, md: 14 }}>
-          <Text display="inline-block" mb={4} fontSize="xs" letterSpacing="0.24em" px={3} py={1} borderRadius="full" border="1px solid" borderColor="cyan.400" color="cyan.200">LAUNCHING SOON</Text>
-          <Heading fontSize={{ base: "3xl", md: "5xl" }} lineHeight="1.15" mb={4}>Labit Diagnostics</Heading>
+          <Text display="inline-block" mb={4} fontSize="xs" letterSpacing="0.24em" px={3} py={1} borderRadius="full" border="1px solid" borderColor="cyan.400" color="cyan.200">HOME DIAGNOSTICS</Text>
+          <Heading fontSize={{ base: "3xl", md: "5xl" }} lineHeight="1.15" mb={4}>Labit Diagnostics: lab tests at your doorstep</Heading>
           <Text fontSize={{ base: "md", md: "lg" }} color="whiteAlpha.800" mb={8}>
-            Lab tests made simple: book online, get your sample collected, and receive your report digitally. Samples are processed at SDRC.
+            Book a test, get your sample collected at home, and receive your report digitally. Labit connects you with trained collection teams and an accredited partner lab, so diagnostics comes to you.
           </Text>
           <HStack spacing={4} flexWrap="wrap">
-            <Button as="a" href={mail} size="lg" bg="cyan.300" color="black" _hover={{ bg: "cyan.200" }}>Get launch updates</Button>
-            <Button as={NextLink} href="/partner" size="lg" variant="ghost" color="white" border="1px solid" borderColor="whiteAlpha.400" _hover={{ bg: "whiteAlpha.100", color: "white" }}>Open a Labit centre</Button>
+            <Button as="a" href={BOOK_URL} size="lg" bg="cyan.300" color="black" _hover={{ bg: "cyan.200" }}>Book a test</Button>
+            <Button as={NextLink} href="/partner" size="lg" variant="ghost" color="white" border="1px solid" borderColor="whiteAlpha.400" _hover={{ bg: "whiteAlpha.100", color: "white" }}>Partner with us</Button>
           </HStack>
         </Box>
 
-        <Heading size="md" mb={4}>What you'll be able to do</Heading>
+        <Heading size="md" mb={4}>What you can do</Heading>
         <SimpleGrid columns={{ base: 1, md: 2 }} spacing={4} mb={12}>
           {WHAT_YOU_CAN_DO.map((w) => (
             <Box key={w.title} p={5} borderRadius="xl" border="1px solid" borderColor="whiteAlpha.200" bg="whiteAlpha.100">
@@ -63,7 +65,7 @@ export default function DiagnosticsHome() {
         <Partners />
 
         <Text fontSize="sm" color="whiteAlpha.600">
-          Labit also builds the software that diagnostic labs run on. <NextLink href="/" style={{ color: "#81E6D9", textDecoration: "underline" }}>See the platform</NextLink>.
+          Labit is a technology company: we build the logistics and software that connect patients, collection teams and diagnostic labs. <NextLink href="/" style={{ color: "#81E6D9", textDecoration: "underline" }}>See the platform</NextLink>.
         </Text>
         <SiteFooter />
       </Container>

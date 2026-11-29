@@ -1,10 +1,14 @@
 # Labit
 
-> Labit is a diagnostic software services provider. We build laboratory information system (LIS) software and the tools around it for diagnostic labs: the engine, a staff workspace, an operations hub, a patient app, and integrations with analyzers and WhatsApp.
+> Labit is a technology company providing diagnostic logistics and software. Through Labit Diagnostics, patients book lab tests with home sample collection and get digital reports; samples are tested at partner lab SDRC. For labs, Labit provides laboratory information system (LIS) software, an operations hub, a patient app and integrations with analyzers and WhatsApp.
 
 Labit covers the whole path from order to released report: registration and billing, sample collection and receiving, result entry and analyzer interfacing, verification and approval with an audit trail, and automated report delivery to patients.
 
-## Products
+## Labit Diagnostics (for patients)
+
+- [Labit Diagnostics](https://labit.online/diagnostics): book tests online, home sample collection by trained phlebotomists, digital reports on WhatsApp and the Labit App. Tested at SDRC, a NABL-accredited lab.
+
+## Software products (for labs)
 
 - [Labit Core](https://labit.online/products/core): the LIS engine. Orders, billing, results, reference ranges, approval, audit trail and PDF reports.
 - [Labit Desk](https://labit.online/products/desk): the workspace for lab staff. Registration, collection, receiving, testing, verification, consultant approval and dashboards.

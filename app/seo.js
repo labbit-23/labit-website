@@ -3,12 +3,16 @@ import { PRODUCTS } from "./components/products";
 
 export const SITE_URL = "https://labit.online";
 export const SITE_NAME = "Labit";
-export const TAGLINE = "Diagnostic software services provider";
+export const TAGLINE = "Diagnostic logistics and software services provider";
 export const DESCRIPTION =
-  "Labit is a diagnostic software services provider. Laboratory information system (LIS), front-desk and operations software, a patient app, and analyzer and WhatsApp integrations for diagnostic labs, from order to report.";
+  "Labit is a technology company providing diagnostic logistics and software services: home sample collection and digital reports for patients through Labit Diagnostics, and laboratory information system (LIS), operations software, a patient app and integrations for labs.";
 
 export const KEYWORDS = [
   "diagnostic software services provider",
+  "diagnostic logistics",
+  "home sample collection",
+  "online lab tests",
+  "Labit Diagnostics",
   "laboratory information system",
   "LIS software",
   "diagnostic lab software",
@@ -17,7 +21,7 @@ export const KEYWORDS = [
   "analyzer interfacing",
   "HL7 ASTM integration",
   "WhatsApp report delivery",
-  "home sample collection software",
+  "home collection software",
   "patient report app",
   "Labit Core",
   "Labit Desk",
