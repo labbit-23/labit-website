@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import NextLink from "next/link";
-import { Box, Button, Text } from "@chakra-ui/react";
+import { Box, Breadcrumb, BreadcrumbItem, BreadcrumbLink, Button, Heading, HStack, Text } from "@chakra-ui/react";
+import { CALL_DISPLAY, CALL_TEL, WHATSAPP_URL } from "../siteConfig";
 import { addToCart, itemKey } from "../lib/cart";
 import { useCartItems } from "./cartHooks";
 
@@ -40,4 +41,33 @@ export function useHydrated() {
   const [h, setH] = useState(false);
   useEffect(() => setH(true), []);
   return h;
+}
+
+export function Breadcrumbs({ crumbs }) {
+  return (
+    <Breadcrumb mb={4} fontSize="sm" color="whiteAlpha.700" separator="/" sx={{ "ol": { flexWrap: "wrap" } }}>
+      {crumbs.map((c, i) => (
+        <BreadcrumbItem key={c.path} isCurrentPage={i === crumbs.length - 1}>
+          {i === crumbs.length - 1 ? <Text as="span" color="whiteAlpha.900">{c.name}</Text> : <BreadcrumbLink as={NextLink} href={c.path} color="cyan.200">{c.name}</BreadcrumbLink>}
+        </BreadcrumbItem>
+      ))}
+    </Breadcrumb>
+  );
+}
+
+export function UnavailableNotice({ title = "Our test list is temporarily unavailable" }) {
+  return (
+    <Box p={6} borderRadius="xl" border="1px solid" borderColor="yellow.300" bg="whiteAlpha.100" mb={6}>
+      <Heading size="sm" mb={2}>{title}</Heading>
+      <Text mb={4} color="whiteAlpha.800">Please call or message us and we will help you choose and book your tests.</Text>
+      <HStack spacing={3} flexWrap="wrap">
+        <Button as="a" href={`tel:${CALL_TEL}`} bg="teal.300" color="black" _hover={{ bg: "teal.200" }}>Call {CALL_DISPLAY}</Button>
+        <Button as="a" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" variant="outline" color="white" borderColor="whiteAlpha.500" _hover={{ bg: "whiteAlpha.200", color: "white" }}>WhatsApp</Button>
+      </HStack>
+    </Box>
+  );
+}
+
+export function JsonLd({ data }) {
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;
 }

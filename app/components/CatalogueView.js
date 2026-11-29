@@ -5,13 +5,14 @@ import { Badge, Box, Button, Flex, Heading, HStack, Input, SimpleGrid, Stack, Te
 import StoreShell from "./StoreShell";
 import { AddToCartButton, CatalogueNotice, PriceNote } from "./StoreBits";
 import { priceLabel } from "../lib/catalogue";
+import { detailPath } from "../lib/slug";
 import { CALL_DISPLAY, CALL_TEL, WHATSAPP_URL } from "../siteConfig";
 
 function ItemCard({ item }) {
   return (
     <Flex direction="column" justify="space-between" gap={3} p={4} borderRadius="xl" border="1px solid" borderColor="whiteAlpha.200" bg="whiteAlpha.100">
       <Box>
-        <Heading size="sm" mb={2}>{item.name}</Heading>
+        <Heading size="sm" mb={2}><NextLink href={detailPath(item)}>{item.name}</NextLink></Heading>
         <HStack spacing={2} mb={2} flexWrap="wrap">
           {item.home_collection ? <Badge colorScheme="teal">Home collection</Badge> : <Badge colorScheme="gray">Centre only</Badge>}
           {item.fasting ? <Badge colorScheme="orange">Fasting</Badge> : null}
@@ -22,7 +23,7 @@ function ItemCard({ item }) {
         ) : null}
         <Text fontSize="sm" color="cyan.200">{priceLabel(item.price)}{item.price ? ", final price confirmed at booking" : ""}</Text>
       </Box>
-      <Box><AddToCartButton item={item} /></Box>
+      <HStack spacing={2} flexWrap="wrap"><AddToCartButton item={item} /><Button as={NextLink} href={detailPath(item)} size="sm" variant="outline" color="white" borderColor="whiteAlpha.500" _hover={{ bg: "whiteAlpha.200", color: "white" }}>View details</Button></HStack>
     </Flex>
   );
 }

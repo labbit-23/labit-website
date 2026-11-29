@@ -1,6 +1,7 @@
 import CatalogueView from "../components/CatalogueView";
 import { listing } from "../lib/listing";
 import { loadCatalogue } from "../lib/catalogue";
+import { detailPath } from "../lib/slug";
 import { itemListJsonLd } from "../seo";
 
 export const dynamic = "force-dynamic";
@@ -20,7 +21,7 @@ export default async function Page({ searchParams }) {
   return (
     <>
       {!data.unavailable && data.items.length ? (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd("/tests", data.items)) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd("/tests", data.items, detailPath)) }} />
       ) : null}
       <CatalogueView {...data} />
     </>
