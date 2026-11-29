@@ -4,6 +4,7 @@ import NextLink from "next/link";
 import { Box, Button, Container, Grid, Heading, HStack, Icon, Text, VStack } from "@chakra-ui/react";
 import { CheckCircleIcon } from "@chakra-ui/icons";
 import { SiteFooter, SiteNav } from "./site";
+import Partners from "./Partners";
 
 const TRACKS = [
   {
@@ -65,6 +66,8 @@ export default function PartnerHome() {
             </Box>
           ))}
         </Grid>
+
+        <Partners />
 
         <Text fontSize="sm" color="whiteAlpha.600" mb={2}>
           Terms, locations and onboarding details for centres are being finalised, and we'll share them directly with interested partners.

@@ -12,6 +12,10 @@ Labit covers the whole path from order to released report: registration and bill
 - [Labit App](https://labit.online/products/app): the patient app for web, iOS and Android. Reports, trends, bookings, bills and reminders.
 - [Integrations](https://labit.online/products/integrations): analyzer and instrument interfacing (HL7 / ASTM), automated WhatsApp report delivery, and DEXA and imaging reports.
 
+## Partners
+
+- [SDRC Diagnostics](https://sdrc.in): Secunderabad, Hyderabad. NABL accredited (ISO 15189:2022) and CGHS approved multi-specialty diagnostic centre. Processing lab and Labit's first partner centre.
+
 ## Contact
 
 - Email: hello@labit.online

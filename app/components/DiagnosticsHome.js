@@ -4,6 +4,7 @@ import NextLink from "next/link";
 import { Box, Button, Container, Heading, HStack, Icon, SimpleGrid, Text } from "@chakra-ui/react";
 import { CheckCircleIcon } from "@chakra-ui/icons";
 import { SiteFooter, SiteNav } from "./site";
+import Partners from "./Partners";
 
 const WHAT_YOU_CAN_DO = [
   { title: "Book tests online", text: "Choose tests or health packages and pick a time that suits you." },
@@ -58,6 +59,8 @@ export default function DiagnosticsHome() {
             </Box>
           ))}
         </SimpleGrid>
+
+        <Partners />
 
         <Text fontSize="sm" color="whiteAlpha.600">
           Labit also builds the software that diagnostic labs run on. <NextLink href="/" style={{ color: "#81E6D9", textDecoration: "underline" }}>See the platform</NextLink>.

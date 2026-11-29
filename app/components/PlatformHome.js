@@ -18,6 +18,7 @@ import {
 } from "@chakra-ui/react";
 import { ArrowForwardIcon, CheckCircleIcon } from "@chakra-ui/icons";
 import { PRODUCTS, ScreenFrame, SiteFooter, SiteNav } from "./site";
+import Partners from "./Partners";
 
 const FLOW = [
   { step: "Order", text: "Register the patient, bill the tests and book the visit." },
@@ -166,6 +167,8 @@ export default function PlatformHome() {
             </picture>
           </Box>
         </Box>
+
+        <Box mt={{ base: 14, md: 20 }}><Partners /></Box>
 
         {/* Demos */}
         <Box id="portals" mt={{ base: 14, md: 20 }} scrollMarginTop="110px">
