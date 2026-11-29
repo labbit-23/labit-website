@@ -6,6 +6,7 @@ import { Box, Button, Container, Flex, Heading, HStack, Image, Text } from "@cha
 const LABBIT_LOGO = process.env.NEXT_PUBLIC_LABBIT_LOGO || "/logo_inverted.png";
 
 import { PRODUCTS } from "./products";
+import { useCartItems } from "./cartHooks";
 export { PRODUCTS };
 
 export function SiteNav() {
@@ -24,6 +25,9 @@ export function SiteNav() {
 
       <Box position="sticky" top="10px" zIndex={3} mb={{ base: 8, md: 10 }} border="1px solid" borderColor="whiteAlpha.300" borderRadius="full" bg="rgba(7, 15, 31, 0.86)" backdropFilter="blur(10px)" px={{ base: 2, md: 4 }} py={2}>
         <HStack spacing={{ base: 0, md: 2 }} justify="center" flexWrap="wrap">
+          <NavLink href="/tests">Tests</NavLink>
+          <NavLink href="/packages">Packages</NavLink>
+          <CartLink />
           <NavLink href="/#how">How it works</NavLink>
           <NavLink href="/#partners">Partner labs</NavLink>
           <NavLink href="/platform">Software for labs</NavLink>
@@ -32,6 +36,15 @@ export function SiteNav() {
         </HStack>
       </Box>
     </>
+  );
+}
+
+function CartLink() {
+  const { items } = useCartItems();
+  return (
+    <Button as={NextLink} href="/cart" size="sm" variant="ghost" color="white" _hover={{ bg: "whiteAlpha.200" }}>
+      Cart{items.length ? ` (${items.length})` : ""}
+    </Button>
   );
 }
 

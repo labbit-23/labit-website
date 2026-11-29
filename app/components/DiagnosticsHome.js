@@ -35,6 +35,7 @@ export default function DiagnosticsHome() {
             Book a test, get your sample collected at home, and receive your report digitally. Labit connects you with trained collection teams and an accredited partner lab, so diagnostics comes to you.
           </Text>
           <HStack spacing={4} flexWrap="wrap">
+            <Button as={NextLink} href="/tests" size="lg" bg="teal.300" color="black" _hover={{ bg: "teal.200" }}>Browse tests and packages</Button>
             <Button as="a" href={BOOKING_URL} size="lg" bg="cyan.300" color="black" _hover={{ bg: "cyan.200" }}>Book a test</Button>
             <Button as="a" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" size="lg" variant="outline" color="white" borderColor="teal.300" _hover={{ bg: "whiteAlpha.200", color: "white" }}>Book on WhatsApp</Button>
             <Button as="a" href={`tel:${CALL_TEL}`} size="lg" variant="outline" color="white" borderColor="whiteAlpha.500" _hover={{ bg: "whiteAlpha.200", color: "white" }}>Call {CALL_DISPLAY}</Button>

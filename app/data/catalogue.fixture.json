@@ -1,0 +1,179 @@
+{
+  "_notice": "FIXTURE DATA: fake prices for local development only. Not real Labit prices.",
+  "tests": [
+    {
+      "id": "t1",
+      "code": "CBC",
+      "name": "Complete Blood Count (CBC)",
+      "price": 350,
+      "home_collection": true,
+      "fasting": false,
+      "popular": true,
+      "type": "test"
+    },
+    {
+      "id": "t2",
+      "code": "HBA1C",
+      "name": "HbA1c (Glycated Haemoglobin)",
+      "price": 600,
+      "home_collection": true,
+      "fasting": false,
+      "popular": true,
+      "type": "test"
+    },
+    {
+      "id": "t3",
+      "code": "LIPID",
+      "name": "Lipid Profile",
+      "price": 700,
+      "home_collection": true,
+      "fasting": true,
+      "popular": true,
+      "type": "test"
+    },
+    {
+      "id": "t4",
+      "code": "TSH",
+      "name": "Thyroid Stimulating Hormone (TSH)",
+      "price": 400,
+      "home_collection": true,
+      "fasting": false,
+      "popular": true,
+      "type": "test"
+    },
+    {
+      "id": "t5",
+      "code": "VITD",
+      "name": "Vitamin D (25-OH)",
+      "price": 1500,
+      "home_collection": true,
+      "fasting": false,
+      "popular": true,
+      "type": "test"
+    },
+    {
+      "id": "t6",
+      "code": "B12",
+      "name": "Vitamin B12",
+      "price": 900,
+      "home_collection": true,
+      "fasting": false,
+      "popular": false,
+      "type": "test"
+    },
+    {
+      "id": "t7",
+      "code": "LFT",
+      "name": "Liver Function Test (LFT)",
+      "price": 800,
+      "home_collection": true,
+      "fasting": false,
+      "popular": false,
+      "type": "test"
+    },
+    {
+      "id": "t8",
+      "code": "KFT",
+      "name": "Kidney Function Test (KFT)",
+      "price": 800,
+      "home_collection": true,
+      "fasting": false,
+      "popular": false,
+      "type": "test"
+    },
+    {
+      "id": "t9",
+      "code": "FBS",
+      "name": "Fasting Blood Sugar",
+      "price": 120,
+      "home_collection": true,
+      "fasting": true,
+      "popular": false,
+      "type": "test"
+    },
+    {
+      "id": "t10",
+      "code": "URINE",
+      "name": "Urine Routine Examination",
+      "price": 200,
+      "home_collection": true,
+      "fasting": false,
+      "popular": false,
+      "type": "test"
+    },
+    {
+      "id": "t11",
+      "code": "HLAB27",
+      "name": "HLA B27 (by PCR)",
+      "price": 3500,
+      "home_collection": false,
+      "fasting": false,
+      "popular": false,
+      "type": "test"
+    },
+    {
+      "id": "t12",
+      "code": "IPTH",
+      "name": "Intact Parathyroid Hormone (iPTH)",
+      "price": 1800,
+      "home_collection": true,
+      "fasting": false,
+      "popular": false,
+      "type": "test"
+    }
+  ],
+  "packages": [
+    {
+      "id": "p1",
+      "code": "PKG-BASIC",
+      "name": "Basic Health Checkup (sample)",
+      "price": 1499,
+      "home_collection": true,
+      "fasting": true,
+      "popular": true,
+      "type": "package",
+      "contents": [
+        "CBC",
+        "Fasting Blood Sugar",
+        "Lipid Profile",
+        "Urine Routine"
+      ]
+    },
+    {
+      "id": "p2",
+      "code": "PKG-DIAB",
+      "name": "Diabetes Care Package (sample)",
+      "price": 1799,
+      "home_collection": true,
+      "fasting": true,
+      "popular": true,
+      "type": "package",
+      "contents": [
+        "HbA1c",
+        "Fasting Blood Sugar",
+        "Kidney Function Test",
+        "Urine Routine"
+      ]
+    },
+    {
+      "id": "p3",
+      "code": "PKG-FULL",
+      "name": "Full Body Checkup (sample)",
+      "price": 3999,
+      "home_collection": true,
+      "fasting": true,
+      "popular": false,
+      "type": "package",
+      "contents": [
+        "CBC",
+        "Lipid Profile",
+        "LFT",
+        "KFT",
+        "TSH",
+        "Vitamin D",
+        "Vitamin B12",
+        "HbA1c"
+      ]
+    }
+  ]
+}
