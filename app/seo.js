@@ -2,7 +2,7 @@
 import { PRODUCTS } from "./components/products";
 import { CALL_TEL } from "./siteConfig";
 
-export const SITE_URL = "https://labit.online";
+export const SITE_URL = "https://www.labit.online";
 export const SITE_NAME = "Labit";
 export const TAGLINE = "Diagnostic logistics and software services provider";
 export const DESCRIPTION =
@@ -67,5 +67,32 @@ export function organizationJsonLd() {
         provider: { "@id": `${SITE_URL}/#organization` },
       })),
     ],
+  };
+}
+
+// Homepage only (the Organization lives in the layout graph; referenced by @id, not duplicated).
+export function diagnosticsServiceJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${SITE_URL}/#diagnostics-service`,
+    name: "Labit Diagnostics: home sample collection and lab tests",
+    serviceType: "Home sample collection and diagnostic laboratory tests",
+    description:
+      "Labit Diagnostics lets patients book lab tests with home sample collection and receive digital reports on WhatsApp and the Labit App. Samples are tested at SDRC Diagnostics, the partner lab.",
+    url: SITE_URL,
+    provider: { "@id": `${SITE_URL}/#organization` },
+    isRelatedTo: { "@type": "MedicalOrganization", name: "SDRC Diagnostics", url: "https://sdrc.in", description: "Partner lab that tests Labit Diagnostics samples." },
+  };
+}
+
+// ItemList of visible catalogue items: name and URL only (no prices).
+export function itemListJsonLd(path, items) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    url: `${SITE_URL}${path}`,
+    numberOfItems: items.length,
+    itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, url: `${SITE_URL}${path}?q=${encodeURIComponent(it.name)}` })),
   };
 }

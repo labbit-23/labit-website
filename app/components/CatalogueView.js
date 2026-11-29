@@ -5,6 +5,7 @@ import { Badge, Box, Button, Flex, Heading, HStack, Input, SimpleGrid, Stack, Te
 import StoreShell from "./StoreShell";
 import { AddToCartButton, CatalogueNotice, PriceNote } from "./StoreBits";
 import { priceLabel } from "../lib/catalogue";
+import { CALL_DISPLAY, CALL_TEL, WHATSAPP_URL } from "../siteConfig";
 
 function ItemCard({ item }) {
   return (
@@ -26,7 +27,7 @@ function ItemCard({ item }) {
   );
 }
 
-export default function CatalogueView({ kind, items, fixture, q, home, popular, page, pages, total }) {
+export default function CatalogueView({ kind, items, sample, unavailable, q, home, popular, page, pages, total }) {
   const isTests = kind === "tests";
   const base = isTests ? "/tests" : "/packages";
   const qs = (p) => {
@@ -47,7 +48,17 @@ export default function CatalogueView({ kind, items, fixture, q, home, popular, 
         </Text>
         <PriceNote />
       </Box>
-      <CatalogueNotice fixture={fixture} />
+      <CatalogueNotice sample={sample} />
+      {unavailable ? (
+        <Box p={6} borderRadius="xl" border="1px solid" borderColor="yellow.300" bg="whiteAlpha.100" mb={6}>
+          <Heading size="sm" mb={2}>Our test list is temporarily unavailable</Heading>
+          <Text mb={4} color="whiteAlpha.800">Please call or message us and we will help you choose and book your tests.</Text>
+          <HStack spacing={3} flexWrap="wrap">
+            <Button as="a" href={`tel:${CALL_TEL}`} bg="teal.300" color="black" _hover={{ bg: "teal.200" }}>Call {CALL_DISPLAY}</Button>
+            <Button as="a" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" variant="outline" color="white" borderColor="whiteAlpha.500" _hover={{ bg: "whiteAlpha.200", color: "white" }}>WhatsApp</Button>
+          </HStack>
+        </Box>
+      ) : (<>
 
       <Box as="form" method="get" action={base} mb={6}>
         <Stack direction={{ base: "column", md: "row" }} spacing={3} align={{ md: "center" }}>
@@ -78,6 +89,7 @@ export default function CatalogueView({ kind, items, fixture, q, home, popular, 
           {page < pages ? <Button as={NextLink} href={qs(page + 1)} size="sm" variant="outline" color="white" borderColor="whiteAlpha.500">Next</Button> : null}
         </HStack>
       ) : null}
+      </>)}
       <Button as={NextLink} href="/cart" bg="teal.300" color="black" _hover={{ bg: "teal.200" }}>View cart</Button>
     </StoreShell>
   );

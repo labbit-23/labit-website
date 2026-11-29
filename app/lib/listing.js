@@ -12,5 +12,5 @@ export async function listing(kind, sp) {
   items.sort((a, b) => Number(b.popular) - Number(a.popular) || a.name.localeCompare(b.name));
   const pages = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
   const page = Math.min(pages, Math.max(1, parseInt(sp.page, 10) || 1));
-  return { kind, items: items.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE), total: items.length, fixture: cat.fixture, q, home, popular, page, pages };
+  return { kind, items: items.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE), total: items.length, sample: cat.fixture, unavailable: cat.unavailable, q, home, popular, page, pages };
 }

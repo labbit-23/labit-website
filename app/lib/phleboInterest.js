@@ -140,4 +140,3 @@ export async function handleApplication({ body, ip = "unknown", env = process.en
   }
 }
 
-export const joinIsLive = () => process.env.NEXT_PUBLIC_JOIN_LIVE === "1";

@@ -43,7 +43,7 @@ function validate(f) {
 
 const INITIAL = { name: "", phone: "", pincodes: "", availability: [], experience_years: "", qualification: "", vehicle: "", batch: "", languages: [], notes: "", consent: false, website: "" };
 
-export default function JoinPage() {
+export default function JoinPage({ joinReady = false }) {
   const [f, setF] = useState(INITIAL);
   const [errors, setErrors] = useState({});
   const [state, setState] = useState("idle"); // idle | sending | done | error
@@ -150,6 +150,15 @@ export default function JoinPage() {
               <AlertIcon />
               <AlertDescription color="black"><strong>Thanks, we will contact you.</strong> We will call or message you on WhatsApp to talk it through.</AlertDescription>
             </Alert>
+          ) : !joinReady ? (
+            <Box>
+              <Text color="whiteAlpha.800" mb={4}>Applications open shortly. Call or WhatsApp us to register your interest.</Text>
+              <HStack spacing={3} flexWrap="wrap">
+                <Button as="a" href={`tel:${CALL_TEL}`} bg="teal.300" color="black" _hover={{ bg: "teal.200" }}>Call {CALL_DISPLAY}</Button>
+                <Button as="a" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" variant="outline" color="white" borderColor="whiteAlpha.500" _hover={{ bg: "whiteAlpha.200", color: "white" }}>WhatsApp</Button>
+                <Button as="a" href="mailto:hello@labit.online" variant="outline" color="white" borderColor="whiteAlpha.500" _hover={{ bg: "whiteAlpha.200", color: "white" }}>hello@labit.online</Button>
+              </HStack>
+            </Box>
           ) : (
             <form onSubmit={submit} noValidate>
               {state === "error" ? (

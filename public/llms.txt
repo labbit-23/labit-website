@@ -6,17 +6,24 @@ Labit covers the whole path from order to released report: registration and bill
 
 ## Labit Diagnostics (for patients)
 
-- [Labit Diagnostics](https://labit.online/): book tests online, home sample collection by trained phlebotomists, digital reports on WhatsApp and the Labit App. Tested at SDRC, a NABL-accredited lab.
+- [Labit Diagnostics](https://www.labit.online/): book tests online, home sample collection by trained phlebotomists, digital reports on WhatsApp and the Labit App. Tested at SDRC, a NABL-accredited lab.
+
+- [Lab tests](https://www.labit.online/tests) and [health packages](https://www.labit.online/packages): browse and add to a cart. Prices are indicative; the final price is confirmed at booking.
+
+## Work and partnerships
+
+- [Partner with Labit](https://www.labit.online/partner): open a Labit-branded centre or run your own lab on Labit software.
+- [Phlebotomist opportunities](https://www.labit.online/join): register interest to work as a contract phlebotomist on home sample collection visits.
 
 ## Software products (for labs)
 
-Overview: https://labit.online/platform
+Overview: https://www.labit.online/platform
 
-- [Labit Core](https://labit.online/products/core): the LIS engine. Orders, billing, results, reference ranges, approval, audit trail and PDF reports.
-- [Labit Desk](https://labit.online/products/desk): the workspace for lab staff. Registration, collection, receiving, testing, verification, consultant approval and dashboards.
-- [Labit Hub](https://labit.online/products/hub): operations and field. Home-collection visits, collection centres, campaigns, report dispatch and system health.
-- [Labit App](https://labit.online/products/app): the patient app for web, iOS and Android. Reports, trends, bookings, bills and reminders.
-- [Integrations](https://labit.online/products/integrations): analyzer and instrument interfacing (HL7 / ASTM), automated WhatsApp report delivery, and DEXA and imaging reports.
+- [Labit Core](https://www.labit.online/products/core): the LIS engine. Orders, billing, results, reference ranges, approval, audit trail and PDF reports.
+- [Labit Desk](https://www.labit.online/products/desk): the workspace for lab staff. Registration, collection, receiving, testing, verification, consultant approval and dashboards.
+- [Labit Hub](https://www.labit.online/products/hub): operations and field. Home-collection visits, collection centres, campaigns, report dispatch and system health.
+- [Labit App](https://www.labit.online/products/app): the patient app for web, iOS and Android. Reports, trends, bookings, bills and reminders.
+- [Integrations](https://www.labit.online/products/integrations): analyzer and instrument interfacing (HL7 / ASTM), automated WhatsApp report delivery, and DEXA and imaging reports.
 
 ## Partners
 
@@ -26,7 +33,7 @@ Overview: https://labit.online/platform
 
 - Email: hello@labit.online
 - Phone: 080 6545 3111
-- Website: https://labit.online
+- Website: https://www.labit.online
 
 ## Notes
 

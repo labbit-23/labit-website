@@ -18,3 +18,13 @@ test("query match", () => {
   assert.ok(matchesQuery({ name: "Lipid Profile", code: "LIPID" }, "lip"));
   assert.ok(!matchesQuery({ name: "CBC", code: "" }, "lip"));
 });
+
+import { fixtureAllowed } from "./catalogue.js";
+test("fixture decision: never in production unless CATALOGUE_FIXTURE=1", () => {
+  assert.equal(fixtureAllowed({ NODE_ENV: "production" }), false);
+  assert.equal(fixtureAllowed({ NODE_ENV: "production", VERCEL_ENV: "production" }), false);
+  assert.equal(fixtureAllowed({ NODE_ENV: "development" }), true);
+  assert.equal(fixtureAllowed({ NODE_ENV: "production", VERCEL_ENV: "preview" }), true);
+  assert.equal(fixtureAllowed({ NODE_ENV: "production", VERCEL_ENV: "production", CATALOGUE_FIXTURE: "1" }), true);
+  assert.equal(fixtureAllowed({}), true);
+});

@@ -23,7 +23,25 @@ function validate(f, fields) {
   return e;
 }
 
-export default function LeadForm({ kind, title, intro, fields = ["name", "phone", "message"], submitLabel = "Send", details }) {
+export function LeadNotice({ title }) {
+  return (
+    <Box p={{ base: 4, md: 5 }} borderRadius="xl" border="1px solid" borderColor="whiteAlpha.300" bg="whiteAlpha.100">
+      {title ? <Heading size="md" mb={2}>{title}</Heading> : null}
+      <Text color="whiteAlpha.800" mb={4}>Online requests open shortly. Please call or message us.</Text>
+      <HStack spacing={3} flexWrap="wrap">
+        <Button as="a" href={`tel:${CALL_TEL}`} bg="teal.300" color="black" _hover={{ bg: "teal.200" }}>Call {CALL_DISPLAY}</Button>
+        <Button as="a" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" variant="outline" color="white" borderColor="whiteAlpha.500" _hover={{ bg: "whiteAlpha.200", color: "white" }}>WhatsApp</Button>
+        <Button as="a" href="mailto:hello@labit.online" variant="outline" color="white" borderColor="whiteAlpha.500" _hover={{ bg: "whiteAlpha.200", color: "white" }}>hello@labit.online</Button>
+      </HStack>
+    </Box>
+  );
+}
+
+export default function LeadForm({ ready = false, ...props }) {
+  return ready ? <LeadFormInner {...props} /> : <LeadNotice title={props.title} />;
+}
+
+function LeadFormInner({ kind, title, intro, fields = ["name", "phone", "message"], submitLabel = "Send", details }) {
   const [f, setF] = useState({ name: "", phone: "", email: "", organisation: "", city: "", message: "", preferred_time: "", consent: false, website: "" });
   const [errors, setErrors] = useState({});
   const [state, setState] = useState("idle"); // idle | sending | done | error

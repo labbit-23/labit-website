@@ -1,4 +1,7 @@
 import PartnerHome from "../components/PartnerHome";
+import { leadsReady } from "../lib/readiness";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Partner with us: Labit centres and lab software",
@@ -7,5 +10,5 @@ export const metadata = {
 };
 
 export default function Page() {
-  return <PartnerHome />;
+  return <PartnerHome leadsReady={leadsReady()} />;
 }

@@ -1,4 +1,8 @@
 import DiagnosticsHome from "./components/DiagnosticsHome";
+import { leadsReady } from "./lib/readiness";
+import { diagnosticsServiceJsonLd } from "./seo";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: { absolute: "Labit Diagnostics | Book lab tests with home sample collection" },
@@ -7,5 +11,10 @@ export const metadata = {
 };
 
 export default function Page() {
-  return <DiagnosticsHome />;
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(diagnosticsServiceJsonLd()) }} />
+      <DiagnosticsHome leadsReady={leadsReady()} />
+    </>
+  );
 }

@@ -9,7 +9,7 @@ import { encodeCart } from "../lib/handoff";
 import { useCartItems } from "./cartHooks";
 import LeadForm from "./LeadForm";
 
-export default function CartView() {
+export default function CartView({ leadsReady = false, bookReady = false }) {
   const { items, ready } = useCartItems();
   const [visit, setVisit] = useState("home");
   const [pin, setPin] = useState("");
@@ -69,8 +69,13 @@ export default function CartView() {
         ) : null}
       </Box>
 
-      <Button as="a" href={pinOk ? href : undefined} isDisabled={!pinOk} size="lg" bg="cyan.300" color="black" _hover={{ bg: "cyan.200" }}>Continue to book</Button>
+      {bookReady ? (
+        <Button as="a" href={pinOk ? href : undefined} isDisabled={!pinOk} size="lg" bg="cyan.300" color="black" _hover={{ bg: "cyan.200" }}>Continue to book</Button>
+      ) : (
+        <Box p={4} borderRadius="xl" border="1px solid" borderColor="yellow.300" bg="whiteAlpha.100"><Heading size="sm">Online booking opens shortly</Heading></Box>
+      )}
       <LeadForm
+        ready={leadsReady}
         kind="patient_callback"
         title="Prefer us to call you? Request a call back"
         intro="We will call you to confirm your tests and book a time."
@@ -78,7 +83,7 @@ export default function CartView() {
         submitLabel="Request a call back"
         details={{ visit, ...(cleanPin ? { pincode: cleanPin } : {}), items: items.slice(0, 20).map((i) => ({ n: String(i.name).slice(0, 120), ...(i.code ? { c: String(i.code).slice(0, 40) } : {}) })) }}
       />
-      <Text fontSize="xs" color="whiteAlpha.600">You will sign in with your phone number on the Labit App to confirm and pay.</Text>
+      {bookReady ? <Text fontSize="xs" color="whiteAlpha.600">You will sign in with your phone number on the Labit App to confirm and pay.</Text> : null}
     </Stack>
   );
 }

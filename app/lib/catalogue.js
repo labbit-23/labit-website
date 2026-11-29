@@ -47,7 +47,16 @@ export function normaliseCatalogue(payload) {
   };
 }
 
-// Returns {tests, packages, fixture: boolean}. Never throws.
+// May the sample fixture be shown? Never in production unless CATALOGUE_FIXTURE=1; fine in preview and dev.
+export function fixtureAllowed(env = process.env) {
+  if (env.CATALOGUE_FIXTURE === "1") return true;
+  if (env.VERCEL_ENV === "preview") return true;
+  if (env.VERCEL_ENV === "production") return false;
+  return env.NODE_ENV !== "production";
+}
+
+// Returns {tests, packages, fixture, unavailable}. Never throws.
+// unavailable = live catalogue failed and the fixture is not allowed (production): callers show the "please call us" state.
 export async function loadCatalogue({ q = "", limit = 500, popular = false } = {}) {
   if (process.env.CATALOGUE_FIXTURE !== "1") {
     try {
@@ -58,11 +67,12 @@ export async function loadCatalogue({ q = "", limit = 500, popular = false } = {
       const res = await fetch(url, { next: { revalidate: 300 }, signal: AbortSignal.timeout(5000), headers: { accept: "application/json" } });
       if (res.ok) {
         const data = normaliseCatalogue(await res.json());
-        if (data.tests.length || data.packages.length) return { ...data, fixture: false };
+        if (data.tests.length || data.packages.length) return { ...data, fixture: false, unavailable: false };
       }
     } catch { /* fall through to fixture */ }
   }
-  return { ...normaliseCatalogue(fixture), fixture: true };
+  if (!fixtureAllowed()) return { tests: [], packages: [], fixture: false, unavailable: true };
+  return { ...normaliseCatalogue(fixture), fixture: true, unavailable: false };
 }
 
 export function matchesQuery(item, q) {

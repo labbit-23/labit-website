@@ -23,7 +23,7 @@ const STEPS = [
 ];
 
 
-export default function DiagnosticsHome() {
+export default function DiagnosticsHome({ leadsReady = false }) {
   return (
     <Box minH="100vh" color="white" bg="linear-gradient(165deg, #1B222A 0%, #1c2630 45%, #1f2b36 100%)">
       <Container maxW="7xl" py={{ base: 6, md: 10 }}>
@@ -78,11 +78,11 @@ export default function DiagnosticsHome() {
         </Box>
 
         <Box mb={10} maxW="2xl">
-          <LeadForm kind="patient_callback" title="Request a call back" intro="Leave your number and we will call you to help choose and book." fields={["name", "phone", "preferred_time", "message"]} submitLabel="Request a call back" />
+          <LeadForm ready={leadsReady} kind="patient_callback" title="Request a call back" intro="Leave your number and we will call you to help choose and book." fields={["name", "phone", "preferred_time", "message"]} submitLabel="Request a call back" />
         </Box>
 
         <Text fontSize="sm" color="whiteAlpha.600">
-          Labit is a technology company: we build the logistics and software that connect patients, collection teams and diagnostic labs. <NextLink href="/platform" style={{ color: "#81E6D9", textDecoration: "underline" }}>See the platform</NextLink>.
+          Labit is a technology company: we build the logistics and software that connect patients, collection teams and diagnostic labs. <NextLink href="/platform" style={{ color: "#81E6D9", textDecoration: "underline" }}>See the platform</NextLink>. Phlebotomist? <NextLink href="/join" style={{ color: "#81E6D9", textDecoration: "underline" }}>Work with Labit</NextLink>.
         </Text>
         <SiteFooter />
       </Container>

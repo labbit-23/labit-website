@@ -1,4 +1,7 @@
 import CartPage from "../components/CartPage";
+import { bookReady, leadsReady } from "../lib/readiness";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Your cart",
@@ -7,5 +10,5 @@ export const metadata = {
 };
 
 export default function Page() {
-  return <CartPage />;
+  return <CartPage leadsReady={leadsReady()} bookReady={bookReady()} />;
 }

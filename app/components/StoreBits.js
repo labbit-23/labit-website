@@ -21,8 +21,8 @@ export function AddToCartButton({ item }) {
   );
 }
 
-export function CatalogueNotice({ fixture }) {
-  if (!fixture) return null;
+export function CatalogueNotice({ sample }) {
+  if (!sample) return null;
   return (
     <Box mb={6} p={4} borderRadius="lg" border="1px solid" borderColor="yellow.300" bg="whiteAlpha.100">
       <Text fontSize="sm" color="yellow.100">

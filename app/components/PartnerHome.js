@@ -30,7 +30,6 @@ const TRACKS = [
   },
 ];
 
-const JOIN_LIVE = process.env.NEXT_PUBLIC_JOIN_LIVE === "1";
 const JOIN_TRACK = {
   id: "phlebotomists",
   tag: "Phlebotomists",
@@ -42,8 +41,8 @@ const JOIN_TRACK = {
   internalOnly: true,
 };
 
-export default function PartnerHome() {
-  const tracks = JOIN_LIVE ? [...TRACKS, JOIN_TRACK] : TRACKS;
+export default function PartnerHome({ leadsReady = false }) {
+  const tracks = [...TRACKS, JOIN_TRACK];
   return (
     <Box minH="100vh" color="white" bg="linear-gradient(165deg, #1B222A 0%, #1c2630 45%, #1f2b36 100%)">
       <Container maxW="7xl" py={{ base: 6, md: 10 }}>
@@ -87,10 +86,10 @@ export default function PartnerHome() {
 
         <Grid templateColumns={{ base: "1fr", lg: "1fr 1fr" }} gap={5} mb={10}>
           <Box id="centre-enquiry" scrollMarginTop="110px">
-            <LeadForm kind="centre_partner" title="Open a Labit centre" intro="Tell us a little about yourself and your city, and we will be in touch." fields={["name", "phone", "email", "city", "organisation", "message"]} submitLabel="Send centre enquiry" />
+            <LeadForm ready={leadsReady} kind="centre_partner" title="Open a Labit centre" intro="Tell us a little about yourself and your city, and we will be in touch." fields={["name", "phone", "email", "city", "organisation", "message"]} submitLabel="Send centre enquiry" />
           </Box>
           <Box id="software-enquiry" scrollMarginTop="110px">
-            <LeadForm kind="software_enquiry" title="Software for your lab" intro="Tell us about your lab and what you would like to run on Labit." fields={["name", "phone", "email", "city", "organisation", "message"]} submitLabel="Send software enquiry" />
+            <LeadForm ready={leadsReady} kind="software_enquiry" title="Software for your lab" intro="Tell us about your lab and what you would like to run on Labit." fields={["name", "phone", "email", "city", "organisation", "message"]} submitLabel="Send software enquiry" />
           </Box>
         </Grid>
 
@@ -100,7 +99,7 @@ export default function PartnerHome() {
           Terms, locations and onboarding details for centres are being finalised, and we'll share them directly with interested partners.
         </Text>
         <Text fontSize="sm" color="whiteAlpha.600">
-          Looking for tests? <NextLink href="/" style={{ color: "#81E6D9", textDecoration: "underline" }}>Labit Diagnostics</NextLink>
+          Looking for tests? <NextLink href="/" style={{ color: "#81E6D9", textDecoration: "underline" }}>Labit Diagnostics</NextLink>. Phlebotomist? <NextLink href="/join" style={{ color: "#81E6D9", textDecoration: "underline" }}>Work with Labit</NextLink>.
         </Text>
         <SiteFooter />
       </Container>
