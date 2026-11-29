@@ -16,7 +16,7 @@ const STEPS = ["Apply with the form below", "We call you to talk it through", "I
 const FAQ = [
   ["Is this a job or a contract?", "Contract work. You choose the shifts you can cover; full terms are shared at onboarding."],
   ["Do I need to be qualified?", "A DMLT/BMLT, phlebotomy certificate or nursing background helps. If you have none yet, still tell us, and we will explain what training is needed."],
-  ["What happens to the samples?", "You label and batch the samples and deliver them to the lab. Labit sample hubs may be added later."],
+  ["What happens to the samples?", "You label and batch the samples and deliver them to the SDRC lab. For now, transport to the lab is at your own cost. Labit sample hubs may be added later."],
   ["When will I start?", "We are building our network step by step and will contact applicants as we expand. Before anyone is assigned visits we will complete ID and credential verification and sign an agreement."],
   ["What do I earn?", "Visit fees are shared with you through a weekly settlement from Labit. Full terms are shared at onboarding."],
 ];
@@ -127,7 +127,7 @@ export default function JoinPage({ joinReady = false }) {
           <Box p={5} borderRadius="2xl" border="1px solid" borderColor="whiteAlpha.300" bg="rgba(8, 19, 36, 0.75)">
             <Heading as="h2" size="md" mb={3}>The role</Heading>
             <VStack align="stretch" spacing={2}>
-              {["Home sample collection visits", "Label and batch the samples you collect", "Deliver them to the lab (Labit sample hubs may be added later)", "Flexible morning, on-call, evening and weekend work", "Visit fees are shared with you through a weekly settlement from Labit. Full terms are shared at onboarding."].map((p) => (
+              {["Home sample collection visits", "Label and batch the samples you collect", "Deliver them to the SDRC lab (getting them there is at your own cost for now; Labit sample hubs may be added later)", "Flexible morning, on-call, evening and weekend work", "Visit fees are shared with you through a weekly settlement from Labit. Full terms are shared at onboarding."].map((p) => (
                 <HStack key={p} align="flex-start" spacing={2}>
                   <Icon as={CheckCircleIcon} boxSize={3.5} mt="4px" color="teal.200" />
                   <Text fontSize="sm" color="whiteAlpha.800">{p}</Text>
