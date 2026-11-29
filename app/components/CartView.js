@@ -7,6 +7,7 @@ import { itemKey, removeFromCart } from "../lib/cart";
 import { priceLabel } from "../lib/catalogue";
 import { encodeCart } from "../lib/handoff";
 import { useCartItems } from "./cartHooks";
+import LeadForm from "./LeadForm";
 
 export default function CartView() {
   const { items, ready } = useCartItems();
@@ -69,6 +70,14 @@ export default function CartView() {
       </Box>
 
       <Button as="a" href={pinOk ? href : undefined} isDisabled={!pinOk} size="lg" bg="cyan.300" color="black" _hover={{ bg: "cyan.200" }}>Continue to book</Button>
+      <LeadForm
+        kind="patient_callback"
+        title="Prefer us to call you? Request a call back"
+        intro="We will call you to confirm your tests and book a time."
+        fields={["name", "phone", "preferred_time"]}
+        submitLabel="Request a call back"
+        details={{ visit, ...(cleanPin ? { pincode: cleanPin } : {}), items: items.slice(0, 20).map((i) => ({ n: String(i.name).slice(0, 120), ...(i.code ? { c: String(i.code).slice(0, 40) } : {}) })) }}
+      />
       <Text fontSize="xs" color="whiteAlpha.600">You will sign in with your phone number on the Labit App to confirm and pay.</Text>
     </Stack>
   );

@@ -5,6 +5,7 @@ import { Box, Button, Container, Grid, Heading, HStack, Icon, Text, VStack } fro
 import { CheckCircleIcon } from "@chakra-ui/icons";
 import { SiteFooter, SiteNav } from "./site";
 import Partners from "./Partners";
+import LeadForm from "./LeadForm";
 
 const TRACKS = [
   {
@@ -82,6 +83,15 @@ export default function PartnerHome() {
               </HStack>
             </Box>
           ))}
+        </Grid>
+
+        <Grid templateColumns={{ base: "1fr", lg: "1fr 1fr" }} gap={5} mb={10}>
+          <Box id="centre-enquiry" scrollMarginTop="110px">
+            <LeadForm kind="centre_partner" title="Open a Labit centre" intro="Tell us a little about yourself and your city, and we will be in touch." fields={["name", "phone", "email", "city", "organisation", "message"]} submitLabel="Send centre enquiry" />
+          </Box>
+          <Box id="software-enquiry" scrollMarginTop="110px">
+            <LeadForm kind="software_enquiry" title="Software for your lab" intro="Tell us about your lab and what you would like to run on Labit." fields={["name", "phone", "email", "city", "organisation", "message"]} submitLabel="Send software enquiry" />
+          </Box>
         </Grid>
 
         <Partners />

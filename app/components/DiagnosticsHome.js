@@ -5,6 +5,7 @@ import { Box, Button, Container, Heading, HStack, Icon, SimpleGrid, Text } from 
 import { CheckCircleIcon } from "@chakra-ui/icons";
 import { SiteFooter, SiteNav } from "./site";
 import Partners from "./Partners";
+import LeadForm from "./LeadForm";
 import { BOOKING_URL, CALL_DISPLAY, CALL_TEL, WHATSAPP_URL } from "../siteConfig";
 
 const WHAT_YOU_CAN_DO = [
@@ -74,6 +75,10 @@ export default function DiagnosticsHome() {
             <Button as="a" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" variant="outline" color="white" borderColor="whiteAlpha.500" _hover={{ bg: "whiteAlpha.200", color: "white" }}>WhatsApp</Button>
             <Button as="a" href="mailto:hello@labit.online" variant="outline" color="white" borderColor="whiteAlpha.500" _hover={{ bg: "whiteAlpha.200", color: "white" }}>hello@labit.online</Button>
           </HStack>
+        </Box>
+
+        <Box mb={10} maxW="2xl">
+          <LeadForm kind="patient_callback" title="Request a call back" intro="Leave your number and we will call you to help choose and book." fields={["name", "phone", "preferred_time", "message"]} submitLabel="Request a call back" />
         </Box>
 
         <Text fontSize="sm" color="whiteAlpha.600">
