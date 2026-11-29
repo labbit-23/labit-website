@@ -1,179 +1,346 @@
 {
-  "_notice": "FIXTURE DATA: fake prices for local development only. Not real Labit prices.",
+  "_notice": "FIXTURE DATA: SAMPLE ONLY. Fake names, prices and contents for local development and preview. Not real Labit data.",
   "tests": [
     {
-      "id": "t1",
+      "id": "CBC",
       "code": "CBC",
-      "name": "Complete Blood Count (CBC)",
+      "name": "Complete Blood Count (CBC) (sample)",
       "price": 350,
       "home_collection": true,
       "fasting": false,
       "popular": true,
-      "type": "test"
+      "type": "test",
+      "contents": null,
+      "price_is_indicative": true
     },
     {
-      "id": "t2",
+      "id": "HBA1C",
       "code": "HBA1C",
-      "name": "HbA1c (Glycated Haemoglobin)",
+      "name": "HbA1c (Glycated Haemoglobin) (sample)",
       "price": 600,
       "home_collection": true,
       "fasting": false,
       "popular": true,
-      "type": "test"
+      "type": "test",
+      "contents": null,
+      "price_is_indicative": true
     },
     {
-      "id": "t3",
+      "id": "LIPID",
       "code": "LIPID",
-      "name": "Lipid Profile",
+      "name": "Lipid Profile (sample)",
       "price": 700,
       "home_collection": true,
       "fasting": true,
       "popular": true,
-      "type": "test"
+      "type": "test",
+      "contents": null,
+      "price_is_indicative": true
     },
     {
-      "id": "t4",
+      "id": "TSH",
       "code": "TSH",
-      "name": "Thyroid Stimulating Hormone (TSH)",
+      "name": "Thyroid Stimulating Hormone (TSH) (sample)",
       "price": 400,
       "home_collection": true,
       "fasting": false,
       "popular": true,
-      "type": "test"
+      "type": "test",
+      "contents": null,
+      "price_is_indicative": true
     },
     {
-      "id": "t5",
+      "id": "VITD",
       "code": "VITD",
-      "name": "Vitamin D (25-OH)",
+      "name": "Vitamin D (25-OH) (sample)",
       "price": 1500,
       "home_collection": true,
       "fasting": false,
       "popular": true,
-      "type": "test"
+      "type": "test",
+      "contents": null,
+      "price_is_indicative": true
     },
     {
-      "id": "t6",
+      "id": "B12",
       "code": "B12",
-      "name": "Vitamin B12",
+      "name": "Vitamin B12 (sample)",
       "price": 900,
       "home_collection": true,
       "fasting": false,
       "popular": false,
-      "type": "test"
+      "type": "test",
+      "contents": null,
+      "price_is_indicative": true
     },
     {
-      "id": "t7",
+      "id": "LFT",
       "code": "LFT",
-      "name": "Liver Function Test (LFT)",
+      "name": "Liver Function Test (LFT) (sample)",
       "price": 800,
       "home_collection": true,
       "fasting": false,
       "popular": false,
-      "type": "test"
+      "type": "test",
+      "contents": null,
+      "price_is_indicative": true
     },
     {
-      "id": "t8",
+      "id": "KFT",
       "code": "KFT",
-      "name": "Kidney Function Test (KFT)",
+      "name": "Kidney Function Test (KFT) (sample)",
       "price": 800,
       "home_collection": true,
       "fasting": false,
       "popular": false,
-      "type": "test"
+      "type": "test",
+      "contents": null,
+      "price_is_indicative": true
     },
     {
-      "id": "t9",
+      "id": "FBS",
       "code": "FBS",
-      "name": "Fasting Blood Sugar",
+      "name": "Fasting Blood Sugar (sample)",
       "price": 120,
       "home_collection": true,
       "fasting": true,
       "popular": false,
-      "type": "test"
+      "type": "test",
+      "contents": null,
+      "price_is_indicative": true
     },
     {
-      "id": "t10",
+      "id": "URINE",
       "code": "URINE",
-      "name": "Urine Routine Examination",
+      "name": "Urine Routine Examination (sample)",
       "price": 200,
       "home_collection": true,
       "fasting": false,
       "popular": false,
-      "type": "test"
+      "type": "test",
+      "contents": null,
+      "price_is_indicative": true
     },
     {
-      "id": "t11",
+      "id": "HLAB27",
       "code": "HLAB27",
-      "name": "HLA B27 (by PCR)",
+      "name": "HLA B27 (by PCR) (sample)",
       "price": 3500,
       "home_collection": false,
       "fasting": false,
       "popular": false,
-      "type": "test"
+      "type": "test",
+      "contents": null,
+      "price_is_indicative": true
     },
     {
-      "id": "t12",
+      "id": "IPTH",
       "code": "IPTH",
-      "name": "Intact Parathyroid Hormone (iPTH)",
+      "name": "Intact Parathyroid Hormone (iPTH) (sample)",
       "price": 1800,
       "home_collection": true,
       "fasting": false,
       "popular": false,
-      "type": "test"
+      "type": "test",
+      "contents": null,
+      "price_is_indicative": true
     }
   ],
   "packages": [
     {
-      "id": "p1",
-      "code": "PKG-BASIC",
-      "name": "Basic Health Checkup (sample)",
-      "price": 1499,
-      "home_collection": true,
-      "fasting": true,
-      "popular": true,
       "type": "package",
-      "contents": [
-        "CBC",
-        "Fasting Blood Sugar",
-        "Lipid Profile",
-        "Urine Routine"
-      ]
+      "id": "sample-everyday--basic",
+      "code": "SAMPLE-BASIC",
+      "name": "Everyday Basic (sample)",
+      "price": 999,
+      "price_is_indicative": true,
+      "group_name": "SAMPLE Everyday Wellness",
+      "display_order": 1,
+      "description": "Sample description for a basic everyday checkup. Not real Labit data.",
+      "promo": null,
+      "key_inclusions": [
+        "Haemoglobin",
+        "Lipid summary",
+        "Fasting glucose"
+      ],
+      "home_collection": true,
+      "fasting": null,
+      "contents": {
+        "count": 6,
+        "parameters": 22,
+        "tests": [
+          "Haemoglobin (sample)",
+          "Total Cholesterol (sample)",
+          "Creatinine (sample)",
+          "Urea (sample)",
+          "Calcium (sample)",
+          "Uric Acid (sample)"
+        ]
+      }
     },
     {
-      "id": "p2",
-      "code": "PKG-DIAB",
-      "name": "Diabetes Care Package (sample)",
+      "type": "package",
+      "id": "sample-everyday--plus",
+      "code": "SAMPLE-PLUS",
+      "name": "Everyday Plus (sample)",
       "price": 1799,
+      "price_is_indicative": true,
+      "group_name": "SAMPLE Everyday Wellness",
+      "display_order": 2,
+      "description": "Sample description for a plus everyday checkup. Not real Labit data.",
+      "promo": null,
+      "key_inclusions": [
+        "Haemoglobin",
+        "Lipid summary",
+        "Fasting glucose",
+        "Thyroid (TSH)",
+        "Liver enzymes"
+      ],
       "home_collection": true,
-      "fasting": true,
-      "popular": true,
-      "type": "package",
-      "contents": [
-        "HbA1c",
-        "Fasting Blood Sugar",
-        "Kidney Function Test",
-        "Urine Routine"
-      ]
+      "fasting": null,
+      "contents": {
+        "count": 10,
+        "parameters": 41,
+        "tests": [
+          "Haemoglobin (sample)",
+          "Total Cholesterol (sample)",
+          "Creatinine (sample)",
+          "Urea (sample)",
+          "Calcium (sample)",
+          "Uric Acid (sample)",
+          "Urine Routine (sample)",
+          "Fasting Glucose (sample)",
+          "TSH (sample)",
+          "SGPT (sample)"
+        ]
+      }
     },
     {
-      "id": "p3",
-      "code": "PKG-FULL",
-      "name": "Full Body Checkup (sample)",
-      "price": 3999,
-      "home_collection": true,
-      "fasting": true,
-      "popular": false,
       "type": "package",
-      "contents": [
-        "CBC",
-        "Lipid Profile",
-        "LFT",
-        "KFT",
-        "TSH",
-        "Vitamin D",
-        "Vitamin B12",
-        "HbA1c"
-      ]
+      "id": "sample-everyday--total",
+      "code": "SAMPLE-TOTAL",
+      "name": "Everyday Total (sample)",
+      "price": 2599,
+      "price_is_indicative": true,
+      "group_name": "SAMPLE Everyday Wellness",
+      "display_order": 3,
+      "description": "Sample description for a total everyday checkup with a long list of tests, only the first 12 shown here. Not real Labit data.",
+      "promo": null,
+      "key_inclusions": [
+        "Haemoglobin",
+        "Lipid summary",
+        "Fasting glucose",
+        "Thyroid (TSH)",
+        "Liver enzymes",
+        "Vitamin D"
+      ],
+      "home_collection": null,
+      "fasting": null,
+      "contents": {
+        "count": 18,
+        "parameters": 63,
+        "tests": [
+          "Haemoglobin (sample)",
+          "Total Cholesterol (sample)",
+          "Creatinine (sample)",
+          "Urea (sample)",
+          "Calcium (sample)",
+          "Uric Acid (sample)",
+          "Urine Routine (sample)",
+          "Fasting Glucose (sample)",
+          "TSH (sample)",
+          "SGPT (sample)",
+          "SGOT (sample)",
+          "Vitamin D (sample)"
+        ]
+      }
+    },
+    {
+      "type": "package",
+      "id": "sample-heart--core",
+      "code": "SAMPLE-CORE",
+      "name": "Heart Core (sample)",
+      "price": 1499,
+      "price_is_indicative": true,
+      "group_name": "SAMPLE Heart Health",
+      "display_order": 2,
+      "description": "Sample description for a core heart checkup. Not real Labit data.",
+      "promo": null,
+      "key_inclusions": [
+        "Lipid summary",
+        "ECG"
+      ],
+      "home_collection": false,
+      "fasting": null,
+      "contents": {
+        "count": 3,
+        "parameters": 14,
+        "tests": [
+          "Total Cholesterol (sample)",
+          "Fasting Glucose (sample)",
+          "ECG (sample)"
+        ]
+      }
+    },
+    {
+      "type": "package",
+      "id": "sample-heart--advanced",
+      "code": "SAMPLE-ADVANCED",
+      "name": "Heart Advanced (sample)",
+      "price": 2999,
+      "price_is_indicative": true,
+      "group_name": "SAMPLE Heart Health",
+      "display_order": 3,
+      "description": "Sample description for an advanced heart checkup. Not real Labit data.",
+      "promo": null,
+      "key_inclusions": [
+        "Lipid summary",
+        "ECG",
+        "Chest X-ray"
+      ],
+      "home_collection": false,
+      "fasting": null,
+      "contents": {
+        "count": 4,
+        "parameters": 20,
+        "tests": [
+          "Total Cholesterol (sample)",
+          "Fasting Glucose (sample)",
+          "ECG (sample)",
+          "Chest X-Ray (sample)"
+        ]
+      }
+    },
+    {
+      "type": "package",
+      "id": "sample-heart--premium",
+      "code": "SAMPLE-PREMIUM",
+      "name": "Heart Premium (sample)",
+      "price": 4499,
+      "price_is_indicative": true,
+      "group_name": "SAMPLE Heart Health",
+      "display_order": 4,
+      "description": "Sample description for a premium heart checkup. Not real Labit data.",
+      "promo": null,
+      "key_inclusions": [
+        "Lipid summary",
+        "ECG",
+        "Chest X-ray",
+        "Echo"
+      ],
+      "home_collection": false,
+      "fasting": null,
+      "contents": {
+        "count": 5,
+        "parameters": 26,
+        "tests": [
+          "Total Cholesterol (sample)",
+          "Fasting Glucose (sample)",
+          "ECG (sample)",
+          "Chest X-Ray (sample)",
+          "Echo (sample)"
+        ]
+      }
     }
   ]
 }
