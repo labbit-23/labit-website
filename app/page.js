@@ -1,5 +1,6 @@
 "use client";
 
+import NextLink from "next/link";
 import {
   Box,
   Button,
@@ -10,131 +11,190 @@ import {
   Heading,
   HStack,
   Icon,
-  Image,
   Link,
   SimpleGrid,
-  Stat,
-  StatHelpText,
-  StatLabel,
-  StatNumber,
   Text,
   VStack,
 } from "@chakra-ui/react";
-import {
-  ArrowForwardIcon,
-  CheckCircleIcon,
-  LockIcon,
-  RepeatClockIcon,
-  StarIcon,
-  TimeIcon,
-  SettingsIcon,
-} from "@chakra-ui/icons";
+import { ArrowForwardIcon, CheckCircleIcon } from "@chakra-ui/icons";
+import { PRODUCTS, ScreenFrame, SiteFooter, SiteNav } from "./components/site";
 
-const LABBIT_LOGO = process.env.NEXT_PUBLIC_LABBIT_LOGO || "/logo_inverted.png";
+const FLOW = [
+  { step: "Order", text: "Register the patient, bill the tests and book the visit." },
+  { step: "Collect", text: "Home or centre collection, with labels and chain of custody." },
+  { step: "Receive", text: "Samples scanned in and routed to the right bench." },
+  { step: "Test", text: "Analyzers post results straight in; manual entry where needed." },
+  { step: "Verify", text: "Reference ranges, flags, delta checks and critical-value callbacks." },
+  { step: "Approve", text: "Pathologist sign-off with a full audit trail." },
+  { step: "Deliver", text: "Branded PDF reports to the patient on WhatsApp and the app." },
+];
 
-const featureCards = [
-  { title: "WhatsApp Business Integrations", description: "Unified inbound and outbound WhatsApp workflows for booking updates, reminders, and support handovers.", icon: CheckCircleIcon },
-  { title: "Report Automations", description: "Automate report preparation and delivery with controlled checkpoints and full traceability.", icon: RepeatClockIcon },
-  { title: "Bot Flows", description: "Design bot-first patient journeys for FAQ, booking collection, confirmation, and escalation.", icon: TimeIcon },
-  { title: "Machine Interfacing", description: "Connect instrument and LIS inputs into operational dashboards for faster turnaround visibility.", icon: SettingsIcon },
-  { title: "Operational Dashboards", description: "Role-specific dashboards for leadership, support, field teams, and collection centres.", icon: LockIcon },
-  { title: "Automated Report Dispatch", description: "Scheduled dispatches with custom rules, branded letterheads, and channel-level delivery controls.", icon: ArrowForwardIcon },
+const SCREENS = [
+  { title: "Labit Desk / Registration", caption: "Register a patient and bill the order in one flow.", slug: "desk-registration" },
+  { title: "Labit Desk / Result entry", caption: "Results with reference ranges, flags and delta checks.", slug: "desk-results" },
+  { title: "Labit Desk / Consultant view", caption: "Approval queue for the pathologist, with report preview.", slug: "desk-consultant" },
+  { title: "Labit Hub / Home visits", caption: "Schedule and track home collections across time slots.", slug: "hub-visits" },
+  { title: "Labit Hub / Operations dashboard", caption: "Dispatch, system health and website traffic at a glance.", slug: "hub-cto" },
+  { title: "Labit App / Reports", caption: "Patients see every report and trend in one place.", slug: "app-reports" },
+];
+
+const CONNECTIONS = [
+  { title: "Analyzer interfacing", text: "Instruments post results over HL7 and ASTM into the lab, with matching and quality checks before anything is released." },
+  { title: "WhatsApp report delivery", text: "Approved reports go to the patient automatically, with retries, reconciliation and a delivery trail you can audit." },
+  { title: "Imaging and DEXA", text: "Radiology and bone-density reports flow into the same patient record and the same delivery pipeline." },
+  { title: "Monitoring on every link", text: "Every connection reports its health, so a stalled interface or failed send shows up before a patient asks." },
 ];
 
 const portalCards = [
   { title: "Lab Admin Demo", text: "Demo workspace for booking, reporting, users, and operational policies.", href: "/demo/lab-admin" },
   { title: "Collection Centre Demo", text: "Demo panel for pickup coordination and execution tracking.", href: "/demo/collection-centre" },
   { title: "Logistics Demo", text: "Demo panel for route, visit, and status operations.", href: "/demo/logistics" },
-  { title: "DEXA / Bone Density Demo", text: "SDRC bone density and body composition reporting portal.", href: "/demo/dexa" },
+  { title: "DEXA / Bone Density Demo", text: "Bone density and body composition reporting portal.", href: "/demo/dexa" },
 ];
 
-const stackItems = [
-  "Patient and visit orchestration",
-  "Executive and phlebo productivity tools",
-  "Dispatch, report, and follow-up intelligence",
-  "CTO observability layer and trend analysis",
-];
-
-const executiveMetrics = [
-  { label: "Revenue Leakage Saved", value: "Rs 4.8L", trend: "+12.4% MoM" },
-  { label: "Sample-to-Report TAT", value: "7h 24m", trend: "-18% QoQ" },
-  { label: "On-time Dispatch Rate", value: "98.1%", trend: "+4.2 pts" },
-  { label: "Automation Coverage", value: "86%", trend: "+21 workflows" },
-  { label: "Escalation Closure SLA", value: "93.7%", trend: "+8.6 pts" },
-  { label: "Field Utilization", value: "91.3%", trend: "+11.2% YoY" },
-];
-
-const leftNodes = ["Machines / LIS", "Collection Centres", "Field Executives"];
-const rightNodes = ["WhatsApp Engine", "Patients + Doctors", "CEO / CTO Console"];
+function SectionHeading({ eyebrow, title, children }) {
+  return (
+    <Box mb={6} maxW="3xl">
+      {eyebrow ? (
+        <Text fontSize="xs" letterSpacing="0.22em" color="cyan.200" mb={2}>{eyebrow}</Text>
+      ) : null}
+      <Heading fontSize={{ base: "2xl", md: "3xl" }} mb={2}>{title}</Heading>
+      {children ? <Text color="whiteAlpha.800">{children}</Text> : null}
+    </Box>
+  );
+}
 
 export default function HomePage() {
   return (
     <Box id="top" minH="100vh" color="white" bg="linear-gradient(165deg, #1B222A 0%, #1c2630 45%, #1f2b36 100%)" position="relative" overflow="hidden">
       <Container maxW="7xl" py={{ base: 6, md: 10 }} position="relative" zIndex={1}>
-        <Flex justify="space-between" align={{ base: "flex-start", md: "center" }} direction={{ base: "column", md: "row" }} gap={{ base: 5, md: 0 }} mb={{ base: 10, md: 16 }}>
-          <HStack spacing={4}>
-            <Image src={LABBIT_LOGO} alt="Labit" h={{ base: "40px", md: "52px" }} w="auto" />
-            <Box>
-              <Text fontSize="xs" letterSpacing="0.22em" textTransform="uppercase" color="cyan.200">Platform</Text>
-              <Heading size="md" letterSpacing="0.04em">Labit</Heading>
-            </Box>
-          </HStack>
-          <HStack spacing={3}>
-            <Button as={Link} href="#contact" bg="teal.300" color="black" _hover={{ bg: "teal.200" }}>Contact Us</Button>
-          </HStack>
-        </Flex>
+        <SiteNav />
 
-        <Box position="sticky" top="10px" zIndex={3} mb={{ base: 8, md: 10 }} border="1px solid" borderColor="whiteAlpha.300" borderRadius="full" bg="rgba(7, 15, 31, 0.86)" backdropFilter="blur(10px)" px={{ base: 2, md: 4 }} py={2}>
-          <HStack spacing={{ base: 1, md: 3 }} justify="center" flexWrap="wrap">
-            <Button as={Link} href="#top" size="sm" variant="ghost" color="white" _hover={{ bg: "whiteAlpha.200" }}>Overview</Button>
-            <Button as={Link} href="#features" size="sm" variant="ghost" color="white" _hover={{ bg: "whiteAlpha.200" }}>Features</Button>
-            <Button as={Link} href="#portals" size="sm" variant="ghost" color="white" _hover={{ bg: "whiteAlpha.200" }}>Portals</Button>
-            <Button as={Link} href="#network" size="sm" variant="ghost" color="white" _hover={{ bg: "whiteAlpha.200" }}>Network</Button>
-            <Button as={Link} href="#contact" size="sm" variant="ghost" color="white" _hover={{ bg: "whiteAlpha.200" }}>Contact</Button>
-          </HStack>
-        </Box>
-
-        <Grid templateColumns={{ base: "1fr", lg: "1.1fr 0.9fr" }} gap={{ base: 10, lg: 14 }}>
+        {/* Hero */}
+        <Grid templateColumns={{ base: "1fr", lg: "1.15fr 0.85fr" }} gap={{ base: 10, lg: 14 }} alignItems="center">
           <GridItem>
-            <Text display="inline-block" mb={4} fontSize="xs" letterSpacing="0.24em" px={3} py={1} borderRadius="full" border="1px solid" borderColor="cyan.400" color="cyan.200">HEALTH OPS INTELLIGENCE</Text>
-            <Heading fontSize={{ base: "3xl", md: "5xl" }} lineHeight={{ base: "1.2", md: "1.1" }} mb={4}>The command center for modern diagnostic operations.</Heading>
-            <Text fontSize={{ base: "md", md: "lg" }} color="whiteAlpha.800" maxW="2xl" mb={8}>Labit unifies booking, field execution, machine-linked reporting, and communication into one high-visibility operating system.</Text>
+            <Text display="inline-block" mb={4} fontSize="xs" letterSpacing="0.24em" px={3} py={1} borderRadius="full" border="1px solid" borderColor="cyan.400" color="cyan.200">THE LAB PLATFORM</Text>
+            <Heading fontSize={{ base: "3xl", md: "5xl" }} lineHeight={{ base: "1.2", md: "1.1" }} mb={4}>
+              One platform for the whole diagnostic lab, from order to report.
+            </Heading>
+            <Text fontSize={{ base: "md", md: "lg" }} color="whiteAlpha.800" maxW="2xl" mb={8}>
+              Labit connects your analyzers, front desk, field teams and patients. Core runs the lab, Desk and Hub give your people the tools, and the Labit App puts reports in patients' hands.
+            </Text>
             <HStack spacing={4} flexWrap="wrap">
-              <Button as={Link} href="https://labit.online" isExternal size="lg" bg="cyan.300" color="black" _hover={{ bg: "cyan.200" }}>Open Main Portal</Button>
-              <Button as={Link} href="#portals" size="lg" variant="ghost" color="white" border="1px solid" borderColor="whiteAlpha.400" _hover={{ bg: "whiteAlpha.100", color: "white" }}>View Portal Demos</Button>
+              <Button as={NextLink} href="#products" size="lg" bg="cyan.300" color="black" _hover={{ bg: "cyan.200" }}>Explore the platform</Button>
+              <Button as={NextLink} href="#contact" size="lg" variant="ghost" color="white" border="1px solid" borderColor="whiteAlpha.400" _hover={{ bg: "whiteAlpha.100", color: "white" }}>Talk to us</Button>
             </HStack>
           </GridItem>
           <GridItem>
-            <Box border="1px solid" borderColor="whiteAlpha.300" bg="linear-gradient(150deg, rgba(11,25,47,0.85), rgba(6,15,30,0.92))" borderRadius="2xl" p={{ base: 5, md: 6 }} boxShadow="0 24px 80px rgba(0,0,0,0.35)">
-              <Text fontSize="xs" color="whiteAlpha.700" letterSpacing="0.14em" mb={3}>LIVE STATUS SNAPSHOT</Text>
-              <SimpleGrid columns={2} spacing={4}>
-                <Stat><StatLabel color="whiteAlpha.700">Active Visits</StatLabel><StatNumber color="cyan.200">142</StatNumber><StatHelpText color="green.300">+19 today</StatHelpText></Stat>
-                <Stat><StatLabel color="whiteAlpha.700">Dispatch SLA</StatLabel><StatNumber color="teal.200">97.6%</StatNumber><StatHelpText color="green.300">stable</StatHelpText></Stat>
-                <Stat><StatLabel color="whiteAlpha.700">Automation Hits</StatLabel><StatNumber color="blue.200">2.8k</StatNumber><StatHelpText color="green.300">last 24h</StatHelpText></Stat>
-                <Stat><StatLabel color="whiteAlpha.700">Teams Online</StatLabel><StatNumber color="purple.200">31</StatNumber><StatHelpText color="yellow.300">multi-role</StatHelpText></Stat>
-              </SimpleGrid>
-            </Box>
+            <ScreenFrame title="Labit Desk" caption="Sample data shown." src="" />
           </GridItem>
         </Grid>
 
-        <Box id="features" mt={{ base: 14, md: 20 }} scrollMarginTop="110px"><Heading fontSize={{ base: "2xl", md: "3xl" }} mb={6}>Platform capabilities</Heading><SimpleGrid columns={{ base: 1, md: 2, xl: 3 }} spacing={4}>{featureCards.map((item) => (<Box key={item.title} p={5} borderRadius="xl" border="1px solid" borderColor="whiteAlpha.200" bg="whiteAlpha.100" backdropFilter="blur(6px)" transition="all 0.25s ease" _hover={{ transform: "translateY(-3px)", borderColor: "cyan.300", bg: "whiteAlpha.200" }}><Icon as={item.icon} boxSize={5} color="cyan.200" mb={3} /><Heading size="sm" mb={2}>{item.title}</Heading><Text fontSize="sm" color="whiteAlpha.800">{item.description}</Text></Box>))}</SimpleGrid></Box>
+        {/* Products */}
+        <Box id="products" mt={{ base: 14, md: 20 }} scrollMarginTop="110px">
+          <SectionHeading eyebrow="PRODUCTS" title="Five products, one connected system">
+            Use them together or adopt them one at a time. They share one patient record and one audit trail.
+          </SectionHeading>
+          <SimpleGrid columns={{ base: 1, md: 2, xl: 3 }} spacing={4}>
+            {PRODUCTS.map((p) => (
+              <Box key={p.slug} id={p.slug} p={5} borderRadius="xl" border="1px solid" borderColor="whiteAlpha.200" bg="whiteAlpha.100" backdropFilter="blur(6px)" transition="all 0.25s ease" _hover={{ transform: "translateY(-3px)", borderColor: "cyan.300", bg: "whiteAlpha.200" }}>
+                <Text fontSize="xs" letterSpacing="0.18em" color="cyan.200" textTransform="uppercase" mb={1}>{p.tag}</Text>
+                <Heading size="md" mb={1}>{p.name}</Heading>
+                <Text fontSize="sm" color="whiteAlpha.700" mb={3}>{p.audience}</Text>
+                <Text fontSize="sm" color="whiteAlpha.800" mb={4}>{p.blurb}</Text>
+                <VStack align="stretch" spacing={2} mb={4}>
+                  {p.points.map((pt) => (
+                    <HStack key={pt} align="flex-start" spacing={2}>
+                      <Icon as={CheckCircleIcon} boxSize={3.5} mt="4px" color="teal.200" />
+                      <Text fontSize="sm" color="whiteAlpha.800">{pt}</Text>
+                    </HStack>
+                  ))}
+                </VStack>
+                <Link as={NextLink} href={`/products/${p.slug}`} fontSize="sm" color="cyan.200" _hover={{ color: "cyan.100" }}>
+                  Learn more <ArrowForwardIcon />
+                </Link>
+              </Box>
+            ))}
+          </SimpleGrid>
+        </Box>
 
-        <Grid id="portals" templateColumns={{ base: "1fr", lg: "1fr 1fr" }} gap={6} mt={{ base: 12, md: 16 }} scrollMarginTop="110px">
-          <Box p={{ base: 5, md: 6 }} borderRadius="2xl" border="1px solid" borderColor="whiteAlpha.200" bg="rgba(3, 10, 24, 0.7)">
-            <Heading size="md" mb={4}>Product Stack</Heading>
-            <VStack align="stretch" spacing={3}>{stackItems.map((line) => (<HStack key={line} align="flex-start" spacing={3}><StarIcon mt="5px" color="teal.200" boxSize={3} /><Text color="whiteAlpha.800">{line}</Text></HStack>))}</VStack>
+        {/* Screens */}
+        <Box id="screens" mt={{ base: 14, md: 20 }} scrollMarginTop="110px">
+          <SectionHeading eyebrow="SEE IT WORKING" title="Real screens, sample data">
+            Every screenshot comes from the live product running on a fictional demo lab. No real patient information appears anywhere on this site.
+          </SectionHeading>
+          <SimpleGrid columns={{ base: 1, md: 2, xl: 3 }} spacing={5}>
+            {SCREENS.map((s) => (
+              <ScreenFrame key={s.slug} title={s.title} caption={s.caption} />
+            ))}
+          </SimpleGrid>
+        </Box>
+
+        {/* Flow */}
+        <Box id="flow" mt={{ base: 14, md: 20 }} scrollMarginTop="110px">
+          <SectionHeading eyebrow="HOW IT FLOWS" title="From order to released report">
+            The same seven steps run through every sample, and each one leaves a record.
+          </SectionHeading>
+          <SimpleGrid columns={{ base: 1, sm: 2, lg: 4 }} spacing={3}>
+            {FLOW.map((f, i) => (
+              <Box key={f.step} p={4} borderRadius="xl" border="1px solid" borderColor="whiteAlpha.200" bg="rgba(9, 20, 34, 0.72)">
+                <Text fontSize="xs" color="cyan.200" letterSpacing="0.14em" mb={1}>STEP {i + 1}</Text>
+                <Heading size="sm" mb={1}>{f.step}</Heading>
+                <Text fontSize="sm" color="whiteAlpha.800">{f.text}</Text>
+              </Box>
+            ))}
+          </SimpleGrid>
+        </Box>
+
+        {/* Connections */}
+        <Box id="connections" mt={{ base: 14, md: 20 }} scrollMarginTop="110px">
+          <SectionHeading eyebrow="CONNECTIONS" title="Where Labit started: connecting everything">
+            Before the full platform, Labit was the connection layer between machines, messaging and operations. It still is.
+          </SectionHeading>
+          <SimpleGrid columns={{ base: 1, md: 2 }} spacing={4}>
+            {CONNECTIONS.map((c) => (
+              <Box key={c.title} p={5} borderRadius="xl" border="1px solid" borderColor="whiteAlpha.200" bg="whiteAlpha.100">
+                <Heading size="sm" mb={2}>{c.title}</Heading>
+                <Text fontSize="sm" color="whiteAlpha.800">{c.text}</Text>
+              </Box>
+            ))}
+          </SimpleGrid>
+          <Box mt={6} borderRadius="2xl" overflow="hidden" border="1px solid" borderColor="whiteAlpha.300">
+            <picture>
+              <source media="(min-width: 48em)" srcSet="/labit-network-desktop.jpg" />
+              <img src="/labit-network.jpg" alt="Labit information network connecting machines, messaging, operations teams and leadership views" style={{ width: "100%", height: "auto", display: "block" }} />
+            </picture>
           </Box>
-          <Box p={{ base: 5, md: 6 }} borderRadius="2xl" border="1px solid" borderColor="cyan.700" bg="linear-gradient(145deg, rgba(10,28,56,0.78), rgba(7,17,34,0.9))">
-            <Heading size="md" mb={3}>Role-based portal demos</Heading>
-            <VStack align="stretch" spacing={3}>{portalCards.map((item) => (<Box key={item.title} border="1px solid" borderColor="whiteAlpha.200" borderRadius="lg" p={4}><Heading size="sm" mb={1}>{item.title}</Heading><Text color="whiteAlpha.800" fontSize="sm" mb={3}>{item.text}</Text><Button as={Link} href={item.href} size="sm" variant="outline" color="white" borderColor="whiteAlpha.500" _hover={{ bg: "whiteAlpha.200", color: "white" }}>Open Demo Portal</Button></Box>))}</VStack>
-          </Box>
-        </Grid>
+        </Box>
 
-        <Box mt={{ base: 12, md: 16 }}><Heading fontSize={{ base: "2xl", md: "3xl" }} mb={6}>CTO / CEO metrics preview</Heading><SimpleGrid columns={{ base: 1, md: 2, xl: 3 }} spacing={4}>{executiveMetrics.map((metric) => (<Box key={metric.label} p={5} borderRadius="xl" border="1px solid" borderColor="whiteAlpha.200" bg="rgba(9, 20, 34, 0.72)"><Text fontSize="xs" letterSpacing="0.12em" color="whiteAlpha.700" textTransform="uppercase" mb={2}>{metric.label}</Text><Heading size="lg" color="cyan.200" mb={1}>{metric.value}</Heading><Text fontSize="sm" color="green.300">{metric.trend}</Text></Box>))}</SimpleGrid></Box>
+        {/* Demos */}
+        <Box id="portals" mt={{ base: 14, md: 20 }} scrollMarginTop="110px">
+          <SectionHeading eyebrow="TRY IT" title="Interactive demo portals">
+            Click through role-based workspaces with sample data.
+          </SectionHeading>
+          <SimpleGrid columns={{ base: 1, md: 2, xl: 4 }} spacing={4}>
+            {portalCards.map((item) => (
+              <Box key={item.title} border="1px solid" borderColor="whiteAlpha.200" borderRadius="lg" p={4} bg="rgba(3, 10, 24, 0.7)">
+                <Heading size="sm" mb={1}>{item.title}</Heading>
+                <Text color="whiteAlpha.800" fontSize="sm" mb={3}>{item.text}</Text>
+                <Button as={NextLink} href={item.href} size="sm" variant="outline" color="white" borderColor="whiteAlpha.500" _hover={{ bg: "whiteAlpha.200", color: "white" }}>Open demo</Button>
+              </Box>
+            ))}
+          </SimpleGrid>
+        </Box>
 
-        <Box id="network" mt={{ base: 12, md: 16 }} scrollMarginTop="110px"><Heading fontSize={{ base: "2xl", md: "3xl" }} mb={2}>Labit information network</Heading><Text color="whiteAlpha.800" mb={6}>Machines, communication channels, operations teams, and leadership views connected through one core.</Text><Box borderRadius="2xl" overflow="hidden" border="1px solid" borderColor="whiteAlpha.300"><Image src="/labit-network.jpg" alt="Labit Information Network" w="100%" h="auto" display={{ base: "block", md: "none" }} /><Image src="/labit-network-desktop.jpg" alt="Labit Information Network" w="100%" h="auto" display={{ base: "none", md: "block" }} /></Box></Box>
+        {/* Contact (form wired up once the lead endpoint exists) */}
+        <Box id="contact" mt={{ base: 14, md: 20 }} scrollMarginTop="110px" p={{ base: 5, md: 8 }} borderRadius="2xl" border="1px solid" borderColor="whiteAlpha.300" bg="rgba(8, 19, 36, 0.75)">
+          <Heading size="md" mb={2}>Talk to the Labit team</Heading>
+          <Text color="whiteAlpha.800" mb={4}>
+            For a walkthrough, a pilot or a rollout discussion, get in touch and we'll come back to you.
+          </Text>
+          <Flex gap={3} flexWrap="wrap">
+            <Button as={Link} href="mailto:hello@labit.online" bg="teal.300" color="black" _hover={{ bg: "teal.200" }}>hello@labit.online</Button>
+          </Flex>
+        </Box>
 
-        <Box id="contact" mt={{ base: 8, md: 10 }} scrollMarginTop="110px" p={{ base: 5, md: 6 }} borderRadius="2xl" border="1px solid" borderColor="whiteAlpha.300" bg="rgba(8, 19, 36, 0.75)"><Heading size="md" mb={2}>Contact and rollout</Heading><Text color="whiteAlpha.800" mb={4}>For onboarding, pilot deployment, or enterprise rollout discussions, contact the Labit team.</Text><HStack spacing={3} flexWrap="wrap"><Button as={Link} href="mailto:hello@labit.online" bg="teal.300" color="black" _hover={{ bg: "teal.200" }}>hello@labit.online</Button><Button as={Link} href="https://labit.online" isExternal variant="outline" color="white" borderColor="whiteAlpha.600" _hover={{ bg: "whiteAlpha.200", color: "white" }}>Visit labit.online</Button></HStack></Box>
+        <SiteFooter />
       </Container>
 
       <Box as="style" dangerouslySetInnerHTML={{ __html: `html { scroll-behavior: smooth; }` }} />

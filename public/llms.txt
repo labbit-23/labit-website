@@ -1,0 +1,22 @@
+# Labit
+
+> Labit is a diagnostic software services provider. We build laboratory information system (LIS) software and the tools around it for diagnostic labs: the engine, a staff workspace, an operations hub, a patient app, and integrations with analyzers and WhatsApp.
+
+Labit covers the whole path from order to released report: registration and billing, sample collection and receiving, result entry and analyzer interfacing, verification and approval with an audit trail, and automated report delivery to patients.
+
+## Products
+
+- [Labit Core](https://labit.online/products/core): the LIS engine. Orders, billing, results, reference ranges, approval, audit trail and PDF reports.
+- [Labit Desk](https://labit.online/products/desk): the workspace for lab staff. Registration, collection, receiving, testing, verification, consultant approval and dashboards.
+- [Labit Hub](https://labit.online/products/hub): operations and field. Home-collection visits, collection centres, campaigns, report dispatch and system health.
+- [Labit App](https://labit.online/products/app): the patient app for web, iOS and Android. Reports, trends, bookings, bills and reminders.
+- [Integrations](https://labit.online/products/integrations): analyzer and instrument interfacing (HL7 / ASTM), automated WhatsApp report delivery, and DEXA and imaging reports.
+
+## Contact
+
+- Email: hello@labit.online
+- Website: https://labit.online
+
+## Notes
+
+- Screens on the website use sample data only; no real patient information is published.

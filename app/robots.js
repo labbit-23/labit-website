@@ -1,0 +1,20 @@
+import { SITE_URL } from "./seo";
+
+// Search engines and AI/answer-engine crawlers are explicitly welcome on the marketing pages.
+const AI_AND_SEARCH_BOTS = [
+  "Googlebot", "Bingbot", "Google-Extended", "Applebot", "Applebot-Extended",
+  "GPTBot", "OAI-SearchBot", "ChatGPT-User",
+  "ClaudeBot", "Claude-User", "Claude-SearchBot", "anthropic-ai",
+  "PerplexityBot", "Perplexity-User", "Meta-ExternalAgent", "Amazonbot", "CCBot", "DuckAssistBot",
+];
+
+export default function robots() {
+  return {
+    rules: [
+      { userAgent: "*", allow: "/", disallow: ["/api/"] },
+      ...AI_AND_SEARCH_BOTS.map((userAgent) => ({ userAgent, allow: "/", disallow: ["/api/"] })),
+    ],
+    sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL,
+  };
+}

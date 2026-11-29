@@ -1,0 +1,11 @@
+import { PRODUCTS } from "./components/products";
+import { SITE_URL } from "./seo";
+
+export default function sitemap() {
+  const now = new Date();
+  return [
+    { url: SITE_URL, lastModified: now, changeFrequency: "monthly", priority: 1 },
+    ...PRODUCTS.map((p) => ({ url: `${SITE_URL}/products/${p.slug}`, lastModified: now, changeFrequency: "monthly", priority: 0.8 })),
+    ...["lab-admin", "collection-centre", "logistics", "dexa"].map((d) => ({ url: `${SITE_URL}/demo/${d}`, lastModified: now, changeFrequency: "yearly", priority: 0.4 })),
+  ];
+}
