@@ -29,7 +29,20 @@ const TRACKS = [
   },
 ];
 
+const JOIN_LIVE = process.env.NEXT_PUBLIC_JOIN_LIVE === "1";
+const JOIN_TRACK = {
+  id: "phlebotomists",
+  tag: "Phlebotomists",
+  title: "Work with Labit as a phlebotomist",
+  text: "Collect samples at patients' homes on flexible morning, on-call, evening and weekend shifts as a contract phlebotomist.",
+  points: ["Home sample collection visits", "Flexible shifts that fit your day", "You keep the visit fees you collect", "Verification and training at onboarding"],
+  href: "/join",
+  hrefLabel: "Register your interest",
+  internalOnly: true,
+};
+
 export default function PartnerHome() {
+  const tracks = JOIN_LIVE ? [...TRACKS, JOIN_TRACK] : TRACKS;
   return (
     <Box minH="100vh" color="white" bg="linear-gradient(165deg, #1B222A 0%, #1c2630 45%, #1f2b36 100%)">
       <Container maxW="7xl" py={{ base: 6, md: 10 }}>
@@ -44,7 +57,7 @@ export default function PartnerHome() {
         </Box>
 
         <Grid templateColumns={{ base: "1fr", lg: "1fr 1fr" }} gap={5} mb={10}>
-          {TRACKS.map((t) => (
+          {tracks.map((t) => (
             <Box key={t.id} id={t.id} p={{ base: 5, md: 6 }} borderRadius="2xl" border="1px solid" borderColor="whiteAlpha.300" bg="rgba(8, 19, 36, 0.75)" scrollMarginTop="110px">
               <Text fontSize="xs" letterSpacing="0.18em" color="cyan.200" textTransform="uppercase" mb={1}>{t.tag}</Text>
               <Heading size="md" mb={2}>{t.title}</Heading>
@@ -58,8 +71,12 @@ export default function PartnerHome() {
                 ))}
               </VStack>
               <HStack spacing={3} flexWrap="wrap">
-                <Button as="a" href={`mailto:hello@labit.online?subject=${t.subject}`} bg="cyan.300" color="black" _hover={{ bg: "cyan.200" }}>{t.cta}</Button>
-                {t.href ? (
+                {t.internalOnly ? (
+                  <Button as={NextLink} href={t.href} bg="cyan.300" color="black" _hover={{ bg: "cyan.200" }}>{t.hrefLabel}</Button>
+                ) : (
+                  <Button as="a" href={`mailto:hello@labit.online?subject=${t.subject}`} bg="cyan.300" color="black" _hover={{ bg: "cyan.200" }}>{t.cta}</Button>
+                )}
+                {t.href && !t.internalOnly ? (
                   <Button as={NextLink} href={t.href} variant="outline" color="white" borderColor="whiteAlpha.500" _hover={{ bg: "whiteAlpha.200", color: "white" }}>{t.hrefLabel}</Button>
                 ) : null}
               </HStack>
