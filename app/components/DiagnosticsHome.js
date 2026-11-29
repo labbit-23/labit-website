@@ -5,6 +5,7 @@ import { Box, Button, Container, Heading, HStack, Icon, SimpleGrid, Text } from 
 import { CheckCircleIcon } from "@chakra-ui/icons";
 import { SiteFooter, SiteNav } from "./site";
 import Partners from "./Partners";
+import { BOOKING_URL, WHATSAPP_URL } from "../siteConfig";
 
 const WHAT_YOU_CAN_DO = [
   { title: "Book tests online", text: "Choose tests or health packages and pick a time that suits you." },
@@ -20,8 +21,6 @@ const STEPS = [
   { step: "Report", text: "Your report is delivered digitally, on WhatsApp and the Labit App." },
 ];
 
-// Set NEXT_PUBLIC_BOOK_URL (booking page or wa.me link) in Vercel to point the button at real booking.
-const BOOK_URL = process.env.NEXT_PUBLIC_BOOK_URL || "mailto:hello@labit.online?subject=Book%20a%20test";
 
 export default function DiagnosticsHome() {
   return (
@@ -36,7 +35,8 @@ export default function DiagnosticsHome() {
             Book a test, get your sample collected at home, and receive your report digitally. Labit connects you with trained collection teams and an accredited partner lab, so diagnostics comes to you.
           </Text>
           <HStack spacing={4} flexWrap="wrap">
-            <Button as="a" href={BOOK_URL} size="lg" bg="cyan.300" color="black" _hover={{ bg: "cyan.200" }}>Book a test</Button>
+            <Button as="a" href={BOOKING_URL} size="lg" bg="cyan.300" color="black" _hover={{ bg: "cyan.200" }}>Book a test</Button>
+            <Button as="a" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" size="lg" variant="outline" color="white" borderColor="teal.300" _hover={{ bg: "whiteAlpha.200", color: "white" }}>Book on WhatsApp</Button>
             <Button as={NextLink} href="/partner" size="lg" variant="ghost" color="white" border="1px solid" borderColor="whiteAlpha.400" _hover={{ bg: "whiteAlpha.100", color: "white" }}>Partner with us</Button>
           </HStack>
         </Box>
