@@ -9,9 +9,30 @@ function num(v) {
 }
 
 function contentsList(c) {
+  if (c && typeof c === "object" && !Array.isArray(c)) return contentsList(c.tests);
   if (Array.isArray(c)) return c.map((x) => (typeof x === "string" ? x : x?.name)).filter(Boolean).map(String);
   if (typeof c === "string" && c.trim()) return c.split(/[,;\n]/).map((s) => s.trim()).filter(Boolean);
   return [];
+}
+
+function count(v) {
+  const n = Number(v);
+  return Number.isFinite(n) && n >= 0 ? Math.floor(n) : null;
+}
+
+function tri(v) {
+  return v === true ? true : v === false ? false : null;
+}
+
+function strList(v) {
+  return Array.isArray(v) ? v.map((x) => String(x ?? "").trim()).filter(Boolean) : [];
+}
+
+// Hub-supplied promo, kept exactly as supplied (string or object); never computed or invented here.
+function promoOf(v) {
+  if (typeof v === "string" && v.trim()) return v.trim();
+  if (v && typeof v === "object" && !Array.isArray(v) && Object.keys(v).length) return v;
+  return null;
 }
 
 export function normaliseItem(raw, fallbackType) {
@@ -20,17 +41,31 @@ export function normaliseItem(raw, fallbackType) {
   const name = String(raw.name || "").trim();
   const id = raw.id ?? raw.code;
   if (!name || id === undefined || id === null) return null;
-  return {
+  const contents = type === "package" ? contentsList(raw.contents ?? raw.contents_summary ?? raw.package_contents) : [];
+  const co = raw.contents && typeof raw.contents === "object" && !Array.isArray(raw.contents) ? raw.contents : null;
+  const item = {
     id: String(id),
     code: String(raw.code || raw.internal_code || "").trim(),
     name,
     price: num(raw.price),
-    home_collection: raw.home_collection === true,
-    fasting: raw.fasting === true,
+    home_collection: type === "package" ? tri(raw.home_collection) : raw.home_collection === true,
+    fasting: type === "package" ? tri(raw.fasting) : raw.fasting === true,
     popular: raw.popular === true,
     type,
-    contents: type === "package" ? contentsList(raw.contents ?? raw.contents_summary ?? raw.package_contents) : [],
+    contents,
   };
+  if (type === "package") {
+    Object.assign(item, {
+      group_name: String(raw.group_name || "").trim(),
+      display_order: Number.isFinite(Number(raw.display_order)) && raw.display_order !== null && raw.display_order !== "" ? Number(raw.display_order) : null,
+      description: String(raw.description || "").trim(),
+      promo: promoOf(raw.promo),
+      key_inclusions: strList(raw.key_inclusions),
+      test_count: co ? count(co.count) : contents.length || null,
+      parameter_count: co ? count(co.parameters) : null,
+    });
+  }
+  return item;
 }
 
 export function normaliseCatalogue(payload) {
