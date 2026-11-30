@@ -6,6 +6,7 @@ import StoreShell from "./StoreShell";
 import { AddToCartButton, Breadcrumbs, CatalogueNotice, PriceNote, UnavailableNotice } from "./StoreBits";
 import ComparisonTable from "./ComparisonTable";
 import LeadForm from "./LeadForm";
+import { ViewItem } from "./AnalyticsProvider";
 import { PackageFlags, PackagePrice, PromoBanner, countsLine } from "./PackageBits";
 import { moreCount, triLabel } from "../lib/compare";
 
@@ -24,6 +25,7 @@ export default function PackageDetail({ pkg, siblings, crumbs, sample, leadsRead
   const counts = countsLine(pkg);
   return (
     <StoreShell>
+      <ViewItem itemType="package" itemCode={pkg.code} />
       <Breadcrumbs crumbs={crumbs} />
       <CatalogueNotice sample={sample} />
       <Box maxW="3xl" mb={6}>

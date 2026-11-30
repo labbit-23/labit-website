@@ -8,6 +8,7 @@ import { priceLabel } from "../lib/catalogue";
 import { encodeCart } from "../lib/handoff";
 import { useCartItems } from "./cartHooks";
 import LeadForm from "./LeadForm";
+import { track } from "../lib/analytics";
 
 export default function CartView({ leadsReady = false, bookReady = false }) {
   const { items, ready } = useCartItems();
@@ -42,7 +43,7 @@ export default function CartView({ leadsReady = false, bookReady = false }) {
               <Text fontWeight="semibold">{i.name}</Text>
               <Text fontSize="sm" color="whiteAlpha.700">{i.type === "package" ? "Package" : "Test"} · {priceLabel(Number(i.price) || null)}</Text>
             </Box>
-            <Button size="sm" variant="outline" color="white" borderColor="whiteAlpha.500" _hover={{ bg: "whiteAlpha.200" }} onClick={() => removeFromCart(itemKey(i))}>Remove</Button>
+            <Button size="sm" variant="outline" color="white" borderColor="whiteAlpha.500" _hover={{ bg: "whiteAlpha.200" }} onClick={() => { track("remove_from_cart", { item_type: i.type, item_code: i.code || undefined }); removeFromCart(itemKey(i)); }}>Remove</Button>
           </Flex>
         ))}
       </Stack>
@@ -70,7 +71,7 @@ export default function CartView({ leadsReady = false, bookReady = false }) {
       </Box>
 
       {bookReady ? (
-        <Button as="a" href={pinOk ? href : undefined} isDisabled={!pinOk} size="lg" bg="cyan.300" color="black" _hover={{ bg: "cyan.200" }}>Continue to book</Button>
+        <Button as="a" href={pinOk ? href : undefined} isDisabled={!pinOk} onClick={() => track("begin_checkout", { count: items.length })} size="lg" bg="cyan.300" color="black" _hover={{ bg: "cyan.200" }}>Continue to book</Button>
       ) : (
         <Box p={4} borderRadius="xl" border="1px solid" borderColor="yellow.300" bg="whiteAlpha.100"><Heading size="sm">Online booking opens shortly</Heading></Box>
       )}

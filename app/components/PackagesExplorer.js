@@ -9,6 +9,7 @@ import ComparisonTable from "./ComparisonTable";
 import { PackageFlags, PackagePrice, PromoBanner, countsLine } from "./PackageBits";
 import { MAX_COMPARE, toggleCompare } from "../lib/compare";
 import { detailPath } from "../lib/slug";
+import { track } from "../lib/analytics";
 
 function VariantCard({ pkg, selected, onToggle }) {
   const inclusions = pkg.key_inclusions.slice(0, 4);
@@ -45,6 +46,7 @@ export default function PackagesExplorer({ groups, total, sample, unavailable, q
   const onToggle = (id) => {
     const r = toggleCompare(ids, id);
     setIds(r.ids);
+    if (r.ids.length >= 2 && r.ids.length > ids.length) track("compare_packages", { count: r.ids.length });
     setFull(r.full);
   };
   return (

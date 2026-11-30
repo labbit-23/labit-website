@@ -5,6 +5,7 @@ import { Alert, AlertDescription, AlertIcon, Box, Button, Checkbox, CheckboxGrou
 import { CheckCircleIcon } from "@chakra-ui/icons";
 import { SiteFooter, SiteNav } from "./site";
 import { CALL_DISPLAY, CALL_TEL, WHATSAPP_URL } from "../siteConfig";
+import { track } from "../lib/analytics";
 
 const SITEKEY = process.env.NEXT_PUBLIC_TURNSTILE_SITEKEY;
 
@@ -97,7 +98,7 @@ export default function JoinPage({ joinReady = false }) {
     try {
       const r = await fetch("/api/join", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
       const j = await r.json().catch(() => ({}));
-      if (r.ok && j.ok) { setState("done"); return; }
+      if (r.ok && j.ok) { track("join_submit"); setState("done"); return; }
       if (j.errors && typeof j.errors === "object") setErrors(j.errors);
       setMsg(j.message || "");
       setState("error");

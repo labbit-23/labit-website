@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Box, Button, Checkbox, FormControl, FormErrorMessage, FormLabel, Heading, HStack, Input, Stack, Text, Textarea } from "@chakra-ui/react";
 import { CALL_DISPLAY, CALL_TEL, WHATSAPP_URL } from "../siteConfig";
+import { track } from "../lib/analytics";
 
 const SITEKEY = process.env.NEXT_PUBLIC_TURNSTILE_SITEKEY || "";
 const LABELS = { name: "Your name", phone: "Mobile number", email: "Email", organisation: "Organisation (optional)", city: "City", message: "Message (optional)", preferred_time: "Preferred time to call (optional)" };
@@ -82,7 +83,7 @@ function LeadFormInner({ kind, title, intro, fields = ["name", "phone", "message
     try {
       const r = await fetch("/api/lead", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
       const j = await r.json().catch(() => ({}));
-      if (r.ok && j.ok) { setRef(j.ref || ""); setState("done"); return; }
+      if (r.ok && j.ok) { track("lead_submit", { kind }); setRef(j.ref || ""); setState("done"); return; }
       if (j.errors && typeof j.errors === "object") setErrors(j.errors);
       setMsg(j.message || "");
       setState("error");

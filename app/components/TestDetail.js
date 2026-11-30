@@ -4,12 +4,14 @@ import NextLink from "next/link";
 import { Badge, Box, Button, Heading, HStack, SimpleGrid, Text } from "@chakra-ui/react";
 import StoreShell from "./StoreShell";
 import { AddToCartButton, Breadcrumbs, CatalogueNotice, PriceNote } from "./StoreBits";
+import { ViewItem } from "./AnalyticsProvider";
 import { priceLabel } from "../lib/catalogue";
 import { detailPath } from "../lib/slug";
 
 export default function TestDetail({ test, related, crumbs, sample }) {
   return (
     <StoreShell>
+      <ViewItem itemType="test" itemCode={test.code} />
       <Breadcrumbs crumbs={crumbs} />
       <CatalogueNotice sample={sample} />
       <Box maxW="3xl" mb={8}>

@@ -1,5 +1,7 @@
 // Hand-off to the Labit App. Server side only: the entry token is signed here with LABIT_ENTRY_SECRET.
 // FAIL CLOSED: without a valid token we never redirect to the app (it would label a Labit patient as SDRC).
+import { after } from "next/server";
+import { goRedirectEvent } from "../lib/analyticsServer";
 import { signEntryToken } from "../lib/entryToken";
 import { buildAppUrl } from "../lib/handoff";
 import { CALL_DISPLAY, CALL_TEL, WHATSAPP_URL } from "../siteConfig";
@@ -37,5 +39,10 @@ export function GET(request) {
     token,
   });
   if (!url) return unavailable(400);
+  // Fire-and-forget analytics; must never delay or alter the redirect.
+  try {
+    const work = goRedirectEvent({ headers: request.headers, visit: sp.get("visit") });
+    if (work) after(() => work);
+  } catch { /* ignore */ }
   return new Response(null, { status: 302, headers: { location: url, "cache-control": "no-store", "x-robots-tag": "noindex, nofollow" } });
 }

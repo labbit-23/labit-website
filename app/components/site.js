@@ -62,6 +62,7 @@ export function SiteFooter() {
       <Text fontSize="sm" color="whiteAlpha.600">
         Labit is a diagnostic-lab platform. Screens on this site use sample data only; no real patient information is shown.
       </Text>
+      <Text fontSize="sm" color="whiteAlpha.600" mt={2}>We use cookie-free, anonymous analytics to improve this site.</Text>
     </Box>
   );
 }

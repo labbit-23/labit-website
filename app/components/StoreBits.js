@@ -6,6 +6,7 @@ import { Box, Breadcrumb, BreadcrumbItem, BreadcrumbLink, Button, Heading, HStac
 import { CALL_DISPLAY, CALL_TEL, WHATSAPP_URL } from "../siteConfig";
 import { addToCart, itemKey } from "../lib/cart";
 import { useCartItems } from "./cartHooks";
+import { track } from "../lib/analytics";
 
 export function AddToCartButton({ item }) {
   const { items } = useCartItems();
@@ -16,7 +17,7 @@ export function AddToCartButton({ item }) {
   }
   return (
     <>
-      <Button size="sm" bg="cyan.300" color="black" _hover={{ bg: "cyan.200" }} onClick={() => setFull(!addToCart(item))}>Add to cart</Button>
+      <Button size="sm" bg="cyan.300" color="black" _hover={{ bg: "cyan.200" }} onClick={() => { const ok = addToCart(item); setFull(!ok); if (ok) track("add_to_cart", { item_type: item.type, item_code: item.code || undefined }); }}>Add to cart</Button>
       {full ? <Text fontSize="xs" color="orange.200" mt={1}>Cart is full (20 items max).</Text> : null}
     </>
   );

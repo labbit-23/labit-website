@@ -1,5 +1,6 @@
 import "./globals.css";
 import ChakraProviderClient from "./ChakraProviderClient";
+import AnalyticsProvider from "./components/AnalyticsProvider";
 import { DESCRIPTION, KEYWORDS, SITE_NAME, SITE_URL, TAGLINE, organizationJsonLd } from "./seo";
 
 export const metadata = {
@@ -42,6 +43,7 @@ export default function RootLayout({ children }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd()) }}
         />
+        <AnalyticsProvider />
         <ChakraProviderClient>{children}</ChakraProviderClient>
       </body>
     </html>
