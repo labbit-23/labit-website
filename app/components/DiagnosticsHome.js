@@ -6,8 +6,7 @@ import { CheckCircleIcon } from "@chakra-ui/icons";
 import { SiteFooter, SiteNav } from "./site";
 import Partners from "./Partners";
 import LeadForm from "./LeadForm";
-import FunctionalMedicine from "./FunctionalMedicine";
-import { BOOKING_URL, CALL_DISPLAY, CALL_TEL, SHOW_FUNCTIONAL_MEDICINE, WHATSAPP_URL } from "../siteConfig";
+import { BOOKING_URL, CALL_DISPLAY, CALL_TEL, WHATSAPP_URL } from "../siteConfig";
 
 const WHAT_YOU_CAN_DO = [
   { title: "Book tests online", text: "Choose tests or health packages and pick a time that suits you." },
@@ -74,8 +73,6 @@ export default function DiagnosticsHome({ leadsReady = false, bookReady = false 
             </Box>
           ))}
         </SimpleGrid>
-
-        {SHOW_FUNCTIONAL_MEDICINE ? <FunctionalMedicine /> : null}
 
         <Partners />
 
