@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, Box, Heading, HStack, Link, SimpleGrid, Text } from "@chakra-ui/react";
+import { Badge, Box, Heading, HStack, Image, Link, SimpleGrid, Text } from "@chakra-ui/react";
 import { ExternalLinkIcon } from "@chakra-ui/icons";
 import { PARTNERS } from "./partners";
 
@@ -11,7 +11,9 @@ export default function Partners({ id = "partners", mb = 12 }) {
       <Heading size="md" mb={4}>Partner labs</Heading>
       <SimpleGrid columns={{ base: 1, md: 2 }} spacing={4}>
         {PARTNERS.map((p) => (
-          <Box key={p.slug} p={5} borderRadius="xl" border="1px solid" borderColor="whiteAlpha.200" bg="whiteAlpha.100">
+          <Box key={p.slug} gridColumn={p.image ? { md: "1 / -1" } : undefined} display="grid" gridTemplateColumns={p.image ? { base: "1fr", lg: "3fr 2fr" } : "1fr"} alignItems="center" overflow="hidden" borderRadius="xl" border="1px solid" borderColor="whiteAlpha.200" bg="whiteAlpha.100">
+            {p.image ? <Image src={p.image} alt={p.imageAlt} width={1024} height={572} w="100%" h="auto" loading="lazy" /> : null}
+            <Box p={5}>
             <Heading size="sm" mb={1}>{p.name}</Heading>
             <Text fontSize="sm" color="cyan.200" mb={1}>{p.role}</Text>
             <Text fontSize="xs" color="whiteAlpha.700" mb={3}>{p.location}</Text>
@@ -24,6 +26,7 @@ export default function Partners({ id = "partners", mb = 12 }) {
             <Link href={p.url} isExternal rel="noopener noreferrer" fontSize="sm" color="cyan.200" _hover={{ color: "cyan.100" }}>
               Visit {p.urlLabel} <ExternalLinkIcon mx="2px" />
             </Link>
+            </Box>
           </Box>
         ))}
       </SimpleGrid>

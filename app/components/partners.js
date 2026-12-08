@@ -11,5 +11,7 @@ export const PARTNERS = [
     badges: ["NABL accredited (ISO 15189:2022)", "CGHS approved"],
     url: "https://sdrc.in",
     urlLabel: "sdrc.in",
+    image: "/sdrc-facility.jpg",
+    imageAlt: "Reception and glass-walled laboratory at SDRC, Jade Arcade, Paradise, Secunderabad",
   },
 ];
