@@ -6,9 +6,9 @@ Labit covers the whole path from order to released report: registration and bill
 
 ## Labit Diagnostics (for patients)
 
-- [Labit Diagnostics](https://www.labit.online/): book tests online, home sample collection by trained phlebotomists, digital reports on WhatsApp and the Labit App. Tested at SDRC, a NABL-accredited lab.
+- [Labit Diagnostics](https://app.labit.online/): book tests online, home sample collection by trained phlebotomists, digital reports on WhatsApp and the Labit App. Tested at SDRC, a NABL-accredited lab.
 
-- [Lab tests](https://www.labit.online/tests) and [health packages](https://www.labit.online/packages): browse and add to a cart. Prices are indicative; the final price is confirmed at booking.
+- [Lab tests](https://app.labit.online/tests/) and [health packages](https://app.labit.online/packages/): browse and add to a cart without signing in. Prices are indicative; the final price is confirmed at booking.
 
 ## Work and partnerships
 

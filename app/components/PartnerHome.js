@@ -99,7 +99,7 @@ export default function PartnerHome({ leadsReady = false }) {
           Terms, locations and onboarding details for centres are being finalised, and we'll share them directly with interested partners.
         </Text>
         <Text fontSize="sm" color="whiteAlpha.600">
-          Looking for tests? <NextLink href="/" style={{ color: "#81E6D9", textDecoration: "underline" }}>Labit Diagnostics</NextLink>. Phlebotomist? <NextLink href="/join" style={{ color: "#81E6D9", textDecoration: "underline" }}>Work with Labit</NextLink>.
+          Looking for tests? <NextLink href="https://app.labit.online" style={{ color: "#81E6D9", textDecoration: "underline" }}>Labit Diagnostics</NextLink>. Phlebotomist? <NextLink href="/join" style={{ color: "#81E6D9", textDecoration: "underline" }}>Work with Labit</NextLink>.
         </Text>
         <SiteFooter />
       </Container>
