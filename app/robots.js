@@ -8,11 +8,13 @@ const AI_AND_SEARCH_BOTS = [
   "PerplexityBot", "Perplexity-User", "Meta-ExternalAgent", "Amazonbot", "CCBot", "DuckAssistBot",
 ];
 
+const disallow = ["/api/", "/cart", "/go", "/demo", "/connections", "/connection-samples/"];
+
 export default function robots() {
   return {
     rules: [
-      { userAgent: "*", allow: "/", disallow: ["/api/", "/cart", "/go"] },
-      ...AI_AND_SEARCH_BOTS.map((userAgent) => ({ userAgent, allow: "/", disallow: ["/api/", "/cart", "/go"] })),
+      { userAgent: "*", allow: "/", disallow },
+      ...AI_AND_SEARCH_BOTS.map((userAgent) => ({ userAgent, allow: "/", disallow })),
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
     host: SITE_URL,

@@ -46,13 +46,6 @@ const CONNECTIONS = [
   { title: "Monitoring on every link", text: "Every connection reports its health, so a stalled interface or failed send shows up before a patient asks." },
 ];
 
-const portalCards = [
-  { title: "Lab Admin Demo", text: "Demo workspace for booking, reporting, users, and operational policies.", href: "/demo/lab-admin" },
-  { title: "Collection Centre Demo", text: "Demo panel for pickup coordination and execution tracking.", href: "/demo/collection-centre" },
-  { title: "Logistics Demo", text: "Demo panel for route, visit, and status operations.", href: "/demo/logistics" },
-  { title: "DEXA / Bone Density Demo", text: "Bone density and body composition reporting portal.", href: "/demo/dexa" },
-];
-
 function SectionHeading({ eyebrow, title, children }) {
   return (
     <Box mb={6} maxW="3xl">
@@ -170,20 +163,11 @@ export default function PlatformHome() {
 
         <Box mt={{ base: 14, md: 20 }}><Partners /></Box>
 
-        {/* Demos */}
         <Box id="portals" mt={{ base: 14, md: 20 }} scrollMarginTop="110px">
-          <SectionHeading eyebrow="TRY IT" title="Interactive demo portals">
-            Click through role-based workspaces with sample data.
+          <SectionHeading eyebrow="INTEGRATIONS" title="Labit Connections">
+            See what flows between lab equipment, Labit and patients, with sample outputs for each connection.
           </SectionHeading>
-          <SimpleGrid columns={{ base: 1, md: 2, xl: 4 }} spacing={4}>
-            {portalCards.map((item) => (
-              <Box key={item.title} border="1px solid" borderColor="whiteAlpha.200" borderRadius="lg" p={4} bg="rgba(3, 10, 24, 0.7)">
-                <Heading size="sm" mb={1}>{item.title}</Heading>
-                <Text color="whiteAlpha.800" fontSize="sm" mb={3}>{item.text}</Text>
-                <Button as={NextLink} href={item.href} size="sm" variant="outline" color="white" borderColor="whiteAlpha.500" _hover={{ bg: "whiteAlpha.200", color: "white" }}>Open demo</Button>
-              </Box>
-            ))}
-          </SimpleGrid>
+          <Button as={NextLink} href="/connections" variant="outline" color="white" borderColor="whiteAlpha.500" _hover={{ bg: "whiteAlpha.200" }}>Explore connections</Button>
         </Box>
 
         {/* Contact (form wired up once the lead endpoint exists) */}

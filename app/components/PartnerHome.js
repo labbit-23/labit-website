@@ -56,6 +56,18 @@ export default function PartnerHome({ leadsReady = false }) {
           </Text>
         </Box>
 
+        <Box id="connections" mb={8} p={{ base: 5, md: 7 }} borderRadius="2xl" border="1px solid" borderColor="whiteAlpha.300" bg="rgba(8, 19, 36, 0.75)" scrollMarginTop="120px">
+          <Heading size="lg" mb={3}>DEXA reporting and lab integrations</Heading>
+          <Text color="whiteAlpha.800" maxW="3xl" mb={4}>
+            Turn GE Lunar DPX scan output into formatted bone density and body composition reports.
+            Labit also connects HL7 and ASTM analysers, DICOM imaging and ECG, with report delivery through WhatsApp and the Labit patient app.
+          </Text>
+          <HStack spacing={3} flexWrap="wrap">
+            <Button as={NextLink} href="/connections" bg="cyan.300" color="black" _hover={{ bg: "cyan.200" }}>Explore connections</Button>
+            <Button as={NextLink} href="/connections#dexa" variant="outline" color="white" borderColor="whiteAlpha.500" _hover={{ bg: "whiteAlpha.200" }}>See the DEXA sample</Button>
+          </HStack>
+        </Box>
+
         <Grid templateColumns={{ base: "1fr", lg: "1fr 1fr" }} gap={5} mb={10}>
           {tracks.map((t) => (
             <Box key={t.id} id={t.id} p={{ base: 5, md: 6 }} borderRadius="2xl" border="1px solid" borderColor="whiteAlpha.300" bg="rgba(8, 19, 36, 0.75)" scrollMarginTop="110px">

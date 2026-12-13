@@ -46,8 +46,16 @@ test("campaign, referrer, path helpers", () => {
   assert.equal(externalReferrer("https://labit.online/a", "labit.online"), "");
   assert.equal(externalReferrer("https://google.com/", "labit.online"), "https://google.com/");
   assert.equal(externalReferrer("", "labit.online"), "");
-  assert.ok(pathExcluded("/api/x") && pathExcluded("/demo") && pathExcluded("/demo/dexa") && !pathExcluded("/demos"));
   assert.match(newSessionId(), /^[a-z0-9]{20}$/);
+});
+
+test("analytics includes Connections and excludes API and legacy demo paths", () => {
+  for (const path of ["/api", "/api/analytics/event", "/demo", "/demo/dexa"]) {
+    assert.equal(pathExcluded(path), true, path);
+  }
+  for (const path of ["/connections", "/connections/", "/demos"]) {
+    assert.equal(pathExcluded(path), false, path);
+  }
 });
 
 const okFetch = (calls) => async (url, init) => { calls.push({ url, init }); return { ok: true }; };
